@@ -36,8 +36,8 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 <div class="wrap">
   <p class="back"><a href="index.html">← Rodewatch</a></p>
   <h1>Privacy Policy / Gizlilik Politikası</h1>
-  <p class="lang"><em>Last updated / Son güncelleme: September 24, 2026 · 24 Eylül 2026</em><br>
-  English below, Türkçesi aşağıda, Deutsch weiter unten, 日本語は最後にあります。
+  <p class="lang"><em>Last updated / Son güncelleme: December 4, 2026 · 4 Aralık 2026</em><br>
+  <a href="#en" lang="en">English</a> · <a href="#tr" lang="tr">Türkçe</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#ja" lang="ja">日本語</a><br>
   All four versions say the same thing; if they ever differ, the English text is
   the reference. /
   Dört sürüm aynı şeyi söyler; bir farklılık olursa İngilizce metin esas alınır. /
@@ -45,9 +45,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   der englische Text maßgeblich. /
   4つの版は同じ内容です。相違が生じた場合は英語版を基準とします。</p>
 
+  <section lang="en">
   <h2 id="en" style="border-top:none;padding-top:0">English</h2>
   <div class="sum">
-  <p><strong>Rodewatch collects no data. None. It watches your anchor with continuous GPS all night, on the watch, and tells nobody. The anchor alarm never uses the network. From version 1.7 there is one optional switch — the wind forecast — which, only if you turn it on, asks Apple Weather for the forecast at your position.</strong></p>
+  <p><strong>The anchor alarm checks GPS on your device. Rodewatch does not send your anchor, track or logbook to the developer.</strong></p>
   </div>
 
   <h3>What Rodewatch asks for</h3>
@@ -74,43 +75,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   rate or any other health data, and it writes no health samples of its own.
   The <code>NSHealthUpdateUsageDescription</code> string exists only because
   HealthKit requires the key to be present.</p>
-  <h3>What is stored, and where</h3>
-  <ul>
-    <li>In the app group shared with the complication: an anchor snapshot —
-    alarm state, current distance from the anchor, the radius you set, and a
-    timestamp — and the race timer, so a restart does not lose your countdown.
-    <strong>No coordinates.</strong></li>
-    <li>Your settings: default radius, how many consecutive confirming fixes
-    trigger the alarm, feet or metres, and the start-sequence length.</li>
-    <li><strong>The anchor position and the man-overboard mark are held in
-    memory only</strong>, for the life of the session. They are not written to
-    disk and cannot be recovered afterwards.</li>
-  </ul>
-  <h3>Network use: none, unless you turn on the wind forecast</h3>
-  <p>Rodewatch has no HTTP client of its own, no sockets, no chart download, no
-  iCloud sync, no analytics, no third-party SDK and no AIS or fleet-tracking
-  feature. The anchor alarm, swing map, race timer and man-overboard work
-  entirely on the watch.</p>
-  <p><strong>Wind forecast (optional, version 1.7 and later).</strong> It is
-  <strong>off</strong> until you turn it on, on the anchor screen or in
-  Settings. While it is on and the app is open, Rodewatch asks Apple's
-  WeatherKit service for the hourly wind forecast at your current position —
-  at most once an hour and eight times a day. The request goes from your watch
-  to Apple, under
-  <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>;
-  it never reaches us, and Apple does not tell us who asked. Nothing else is
-  sent: not your track, not the anchor position you set, not your settings.
-  Turn the switch off and no request is made again.</p>
-
-  <h3>The one way data can leave: you export it</h3>
-  <p>The night report has an <strong>Export GPX</strong> button. Tapping it
-  opens the system share sheet on your paired iPhone with a GPX file of that
-  night's anchor track. Where the file goes is entirely your choice — Mail,
-  Files, a chart app. Nothing is sent until you tap, nothing is sent
-  automatically, and the file never passes through us: we operate no server and
-  cannot see it. If you never tap Export GPX, no position data ever leaves your
-  devices.</p>
-
+  <h3>Location records on your device</h3>
+  <p>During an armed watch, Rodewatch saves the anchor coordinates, radius, recent fixes and alarm state so it can resume after an interruption. It also keeps the most recent night report. The logbook can hold up to 200 nights, including track points, times and notes you enter. The man-overboard mark is held in memory for the session.</p>
+  <h3>Maps, purchases and sharing</h3>
+  <p>On iPhone or iPad, opening the map can request map imagery from Apple for the area on screen. The App Store handles purchases and restores. If you export GPX, the file includes coordinates and timestamps. You choose where to save or send it in the system share sheet. Apple Weather forecasts were removed in 2.1. On earlier versions with that option, enabling it sends your position to Apple for a forecast. <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a></p>
 
   <h2 id="who-en">Who is responsible</h2>
   <p><strong>Berke Kahraman</strong> — an individual sole trader registered in
@@ -125,7 +93,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="basis-en">Legal basis for anything that happens</h2>
   <ul>
-    <li><strong>Whatever Rodewatch keeps on your watch</strong> — we are not
+    <li><strong>Local Rodewatch records on your device</strong> — we are not
     processing it, because it never reaches us. It sits in your device, under
     your control, and is gone when you delete the app. There is no legal basis
     to state for us, because there is no processing by us.</li>
@@ -165,11 +133,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   month (GDPR Art. 12(3)); KVKK applications are answered within 30 days under
   the Communiqué on the Procedures and Principles of Application to the Data
   Controller. There is no charge.</p>
-  <p><strong>In practice, for most of it you do not need us.</strong> The data
-  Rodewatch works with lives on your watch. Delete it in the app, revoke a
-  permission in Settings, or delete the app — and it is gone. We could not
-  retrieve, restore or hand it over even if you asked us to, because we never
-  had a copy.</p>
+  <p>Turn off location permission in Settings to stop new fixes. This does not erase saved tracks. Removing the app’s local data does not remove GPX copies you already shared or saved elsewhere.</p>
 
   <h2 id="complain-en">Complaining about us</h2>
   <p>Tell us first if you can — it is usually faster. But you do not have to,
@@ -186,9 +150,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-en">How long anything is kept</h2>
   <ul>
-    <li><strong>On your watch:</strong> for as long as you keep it there. Rodewatch
-    does not expire or auto-delete your content; deleting the app removes its
-    container and everything in it.</li>
+    <li>The logbook keeps the newest 200 entries. The latest night report is stored separately. Removing a logbook entry does not erase exported copies.</li>
     <li><strong>Support email:</strong> kept only as long as we need it to deal
     with your message, and deleted within 12 months at the latest — unless a law
     requires us to keep a specific record longer (for example Turkish tax and
@@ -222,9 +184,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <h2 id="contact-en">Contact</h2>
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
 
+  </section>
+
+  <section lang="tr">
   <h2 id="tr">Türkçe</h2>
   <div class="sum">
-  <p><strong>Rodewatch hiçbir veri toplamaz. Hiç. Demirini bütün gece kesintisiz GPS ile izler; bunu saatin üzerinde yapar ve kimseye söylemez. Çapa alarmı ağı hiç kullanmaz. 1.7 sürümünden itibaren isteğe bağlı tek bir anahtar var — rüzgâr tahmini — ve yalnız sen açarsan, konumunun tahminini Apple Hava Durumu'ndan ister.</strong></p>
+  <p><strong>Çapa alarmı GPS ölçümlerini cihazında değerlendirir. Rodewatch çapa konumunu, izini veya seyir defterini geliştiriciye göndermez.</strong></p>
   </div>
 
   <h3>Rodewatch ne istiyor</h3>
@@ -249,42 +214,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   Nabzını ya da başka bir sağlık verini okumaz, kendi adına hiçbir sağlık örneği
   yazmaz. <code>NSHealthUpdateUsageDescription</code> metni yalnızca HealthKit bu
   anahtarın bulunmasını zorunlu kıldığı için vardır.</p>
-  <h3>Ne saklanıyor, nerede</h3>
-  <ul>
-    <li>Komplikasyonla paylaşılan uygulama grubunda: bir demir anlık görüntüsü —
-    alarm durumu, demire olan güncel mesafe, senin belirlediğin yarıçap ve bir
-    zaman damgası — ve yarış sayacı, yeniden başlatma geri sayımını
-    kaybetmesin diye. <strong>Koordinat yok.</strong></li>
-    <li>Ayarların: varsayılan yarıçap, alarmı tetikleyecek arka arkaya doğrulama
-    sayısı, fit mi metre mi, ve başlangıç dizisi süresi.</li>
-    <li><strong>Demir noktası ve denize adam düştü işareti yalnızca bellekte
-    tutulur</strong>, seans süresince. Diske yazılmaz ve sonradan geri
-    getirilemez.</li>
-  </ul>
-  <h3>Ağ kullanımı: rüzgâr tahminini açmadıkça hiç yok</h3>
-  <p>Rodewatch'un kendine ait HTTP istemcisi, soketi, harita indirmesi, iCloud
-  eşitlemesi, analitiği, üçüncü taraf SDK'sı, AIS ya da filo takibi özelliği
-  yoktur. Çapa alarmı, salınım haritası, yarış sayacı ve denize adam düştü
-  tamamen saatin üzerinde çalışır.</p>
-  <p><strong>Rüzgâr tahmini (isteğe bağlı, 1.7 ve sonrası).</strong> Sen çapa
-  ekranından ya da Ayarlar'dan açana kadar <strong>kapalıdır</strong>. Açıkken
-  ve uygulama ekrandayken Rodewatch, bulunduğun konum için saatlik rüzgâr
-  tahminini Apple'ın WeatherKit servisinden ister — saatte en çok bir, günde en
-  çok sekiz kez. İstek saatinden Apple'a gider ve
-  <a href="https://www.apple.com/legal/privacy/">Apple'ın gizlilik
-  politikasına</a> tabidir; bize hiç ulaşmaz ve Apple kimin sorduğunu bize
-  bildirmez. Başka hiçbir şey gönderilmez: izin, belirlediğin çapa konumu ya da
-  ayarların gitmez. Anahtarı kapattığında bir daha istek yapılmaz.</p>
-
-  <h3>Verinin çıkabileceği tek yol: sen dışa aktarırsan</h3>
-  <p>Gece raporunda bir <strong>GPX olarak dışa aktar</strong> düğmesi var.
-  Dokunduğunda eşleşmiş iPhone'unda sistem paylaşım sayfası açılır ve o gecenin
-  demir izini içeren bir GPX dosyası sunulur. Dosyanın nereye gideceği tamamen
-  senin seçimin — Mail, Dosyalar, bir harita uygulaması. Sen dokunmadan hiçbir
-  şey gönderilmez, kendiliğinden hiçbir şey gönderilmez ve dosya bizden
-  GEÇMEZ: sunucumuz yok, göremeyiz. GPX olarak dışa aktar'a hiç dokunmazsan
-  konum verisi cihazlarından hiç çıkmaz.</p>
-
+  <h3>Cihazında tutulan konum kayıtları</h3>
+  <p>Nöbet açıkken Rodewatch, kesintiden sonra devam edebilmek için çapa koordinatlarını, yarıçapı, son konum ölçümlerini ve alarm durumunu kaydeder. Son gecenin raporunu da saklar. Seyir defterinde iz noktaları, saatler ve yazdığın notlarla birlikte en fazla 200 gece tutulur. Denize düşen kişi işareti oturum boyunca bellekte kalır.</p>
+  <h3>Haritalar, satın almalar ve paylaşım</h3>
+  <p>iPhone veya iPad’de haritayı açtığında ekrandaki bölgenin harita görüntüleri Apple’dan istenebilir. Satın alma ve geri yükleme işlemlerini App Store yürütür. GPX dosyası koordinatları ve zaman damgalarını içerir. Dosyayı nereye kaydedeceğini veya kime göndereceğini sistemin paylaşım ekranında sen seçersin. Apple Hava Durumu tahmini 2.1 sürümünde kaldırıldı. Bu seçeneği içeren eski sürümlerde tahmini açarsan konumun Apple’a gönderilir. <a href="https://www.apple.com/legal/privacy/">Apple’ın gizlilik politikası</a></p>
 
   <h2 id="who-tr">Veri sorumlusu kim</h2>
   <p>Rodewatch uygulamasını <strong>Berke Kahraman</strong> — Türkiye'de kayıtlı bir
@@ -299,7 +232,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="basis-tr">Hukuki dayanak</h2>
   <ul>
-    <li><strong>Rodewatch'in saatinde tuttuğu her şey</strong> — bunu biz
+    <li><strong>Rodewatch’ın cihazında tuttuğu yerel kayıtlar</strong> — bunu biz
     <em>işlemiyoruz</em>, çünkü bize hiç ulaşmıyor. Veri senin cihazında, senin
     denetiminde durur ve uygulamayı sildiğinde gider. Bizim tarafımızda bir
     işleme olmadığı için belirtilecek bir hukuki sebep de yoktur.</li>
@@ -339,10 +272,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   adresine ne istediğini yaz. Başvuruna, Veri Sorumlusuna Başvuru Usul ve
   Esasları Hakkında Tebliğ uyarınca en geç <strong>30 gün</strong> içinde
   (GDPR kapsamında en geç bir ay içinde) ücretsiz olarak yanıt veririz.</p>
-  <p><strong>Aslında çoğu için bize ihtiyacın yok.</strong> Rodewatch'in çalıştığı
-  veri saatinin üzerindedir. Uygulama içinden sil, Ayarlar'dan izni geri al ya
-  da uygulamayı kaldır — gider. İstesen bile geri getiremeyiz, veremeyiz;
-  çünkü bir kopyası bizde hiç olmadı.</p>
+  <p>Yeni konum ölçümlerini durdurmak için Ayarlar’dan konum iznini kapatabilirsin. Bu işlem kayıtlı izleri silmez. Uygulamanın yerel verilerini silsen bile paylaştığın veya başka yere kaydettiğin GPX kopyaları orada kalır.</p>
 
   <h2 id="complain-tr">Şikâyet hakkı</h2>
   <p>Mümkünse önce bize yaz — genelde en hızlısı budur. Ama zorunlu değildir;
@@ -361,9 +291,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-tr">Saklama süreleri</h2>
   <ul>
-    <li><strong>Saatinde:</strong> sen orada tuttuğun sürece. Rodewatch içeriğini
-    kendiliğinden silmez; uygulamayı kaldırdığında konteyneri ve içindeki her
-    şey birlikte silinir.</li>
+    <li>Seyir defterinde en yeni 200 kayıt tutulur. Son gecenin raporu ayrıca saklanır. Bir kaydı defterden silmek dışa aktarılan kopyaları silmez.</li>
     <li><strong>Destek e-postası:</strong> yalnız mesajını sonuçlandırmak için
     gereken süre boyunca saklanır ve en geç <strong>12 ay</strong> içinde
     silinir — bir kanun daha uzun saklamayı zorunlu kılmadıkça (örneğin mesajın
@@ -398,9 +326,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <h2 id="contact-tr">İletişim</h2>
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
 
+  </section>
+
+  <section lang="de">
   <h2 id="de">Deutsch</h2>
   <div class="sum">
-  <p><strong>Rodewatch erfasst keine Daten. Keine. Die App überwacht Ihren Anker die ganze Nacht mit durchgehendem GPS, auf der Uhr, und erzählt es niemandem. Der Ankeralarm nutzt nie das Netzwerk. Ab Version 1.7 gibt es einen einzigen optionalen Schalter — die Windvorhersage —, der nur dann, wenn Sie ihn einschalten, bei Apple Wetter die Vorhersage für Ihre Position abruft.</strong></p>
+  <p><strong>Der Ankeralarm wertet GPS-Daten auf Ihrem Gerät aus. Rodewatch sendet weder Ankerposition noch Track oder Logbuch an den Entwickler.</strong></p>
   </div>
 
   <h3>Worum Rodewatch bittet</h3>
@@ -430,38 +361,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   Gesundheitsdaten und schreibt keine eigenen Gesundheitsdatensätze. Die
   Zeichenkette <code>NSHealthUpdateUsageDescription</code> existiert nur, weil
   HealthKit das Vorhandensein des Schlüssels verlangt.</p>
-  <h3>Was gespeichert wird, und wo</h3>
-  <ul>
-    <li>In der mit der Komplikation geteilten App-Gruppe: eine
-    Ankermomentaufnahme — Alarmzustand, aktuelle Entfernung zum Anker, der von
-    Ihnen eingestellte Radius und ein Zeitstempel — sowie der Rennzeitnehmer,
-    damit ein Neustart Ihren Countdown nicht verliert.
-    <strong>Keine Koordinaten.</strong></li>
-    <li>Ihre Einstellungen: Standardradius, wie viele aufeinanderfolgende
-    bestätigende Ortungen den Alarm auslösen, Fuß oder Meter und die Länge der
-    Startsequenz.</li>
-    <li><strong>Die Ankerposition und die Mann-über-Bord-Markierung liegen
-    ausschließlich im Arbeitsspeicher</strong>, für die Dauer der Sitzung. Sie
-    werden nicht auf den Datenträger geschrieben und können danach nicht
-    wiederhergestellt werden.</li>
-  </ul>
-  <h3>Netzwerknutzung: keine, außer Sie schalten die Windvorhersage ein</h3>
-  <p>Rodewatch hat keinen eigenen HTTP-Client, keine Sockets, keinen
-  Seekarten-Download, keine iCloud-Synchronisierung, keine Analyse, kein SDK
-  von Dritten und keine AIS- oder Flotten-Tracking-Funktion. Ankeralarm,
-  Schwoikreis-Karte, Starttimer und Mann-über-Bord laufen vollständig auf der
-  Uhr.</p>
-  <p><strong>Windvorhersage (optional, ab Version 1.7).</strong> Sie ist
-  <strong>aus</strong>, bis Sie sie auf dem Ankerbildschirm oder in den
-  Einstellungen einschalten. Solange sie an ist und die App geöffnet ist, ruft
-  Rodewatch beim Apple-Dienst WeatherKit die stündliche Windvorhersage für Ihre
-  aktuelle Position ab — höchstens einmal pro Stunde und achtmal am Tag. Die
-  Anfrage geht von Ihrer Uhr an Apple und unterliegt der
-  <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von
-  Apple</a>; sie erreicht uns nie, und Apple teilt uns nicht mit, wer gefragt
-  hat. Sonst wird nichts gesendet: weder Ihr Track noch die gesetzte
-  Ankerposition noch Ihre Einstellungen. Schalten Sie sie aus, erfolgt keine
-  Anfrage mehr.</p>
+  <h3>Standortdaten auf Ihrem Gerät</h3>
+  <p>Während der Ankerwache speichert Rodewatch die Ankerkoordinaten, den Radius, die letzten Positionsmessungen und den Alarmzustand, damit die Wache nach einer Unterbrechung fortgesetzt werden kann. Der letzte Nachtbericht bleibt gespeichert. Das Logbuch fasst bis zu 200 Nächte mit Trackpunkten, Uhrzeiten und eigenen Notizen. Die Mann-über-Bord-Markierung bleibt für die laufende Sitzung im Arbeitsspeicher.</p>
+  <h3>Karten, Käufe und Freigaben</h3>
+  <p>Beim Öffnen der Karte auf dem iPhone oder iPad können Kartenbilder für den sichtbaren Ausschnitt von Apple geladen werden. Käufe und deren Wiederherstellung laufen über den App Store. Ein GPX-Export enthält Koordinaten und Zeitstempel. Im Teilen-Menü wählen Sie, wo Sie die Datei speichern oder an wen Sie sie senden. Die Wettervorhersage von Apple wurde mit Version 2.1 entfernt. In älteren Versionen mit dieser Option wird Ihre Position an Apple gesendet, wenn Sie die Vorhersage einschalten. <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a></p>
 
   <h2 id="who-de">Wer ist verantwortlich</h2>
   <p><strong>Berke Kahraman</strong> — ein in der Türkei eingetragener
@@ -478,7 +381,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="basis-de">Rechtsgrundlage für alles, was geschieht</h2>
   <ul>
-    <li><strong>Alles, was Rodewatch auf Ihrer Uhr behält</strong> — wir
+    <li><strong>Lokale Rodewatch-Daten auf Ihrem Gerät</strong> — wir
     verarbeiten es nicht, denn es erreicht uns nie. Es liegt auf Ihrem Gerät,
     unter Ihrer Kontrolle, und ist fort, sobald Sie die App löschen. Für uns ist
     keine Rechtsgrundlage anzugeben, weil bei uns keine Verarbeitung
@@ -525,12 +428,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   nach dem Kommuniqué über die Verfahren und Grundsätze der Antragstellung beim
   Verantwortlichen innerhalb von 30 Tagen beantwortet. Es entstehen Ihnen keine
   Kosten.</p>
-  <p><strong>In der Praxis brauchen Sie uns für das meiste davon nicht.</strong>
-  Die Daten, mit denen Rodewatch arbeitet, liegen auf Ihrer Uhr. Löschen Sie sie in
-  der App, widerrufen Sie eine Berechtigung in den Einstellungen, oder löschen
-  Sie die App — und sie sind fort. Wir könnten sie selbst auf Ihre Bitte hin
-  weder abrufen noch wiederherstellen oder herausgeben, weil wir nie eine Kopie
-  hatten.</p>
+  <p>Entziehen Sie die Standortberechtigung in den Einstellungen, um neue Messungen zu stoppen. Gespeicherte Tracks bleiben erhalten. Das Löschen lokaler App-Daten entfernt keine GPX-Kopien, die Sie an anderer Stelle gespeichert oder geteilt haben.</p>
 
   <h2 id="complain-de">Beschwerde über uns</h2>
   <p>Sagen Sie es möglichst zuerst uns — das geht meistens schneller. Sie müssen
@@ -551,9 +449,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-de">Wie lange etwas aufbewahrt wird</h2>
   <ul>
-    <li><strong>Auf Ihrer Uhr:</strong> so lange, wie Sie es dort behalten.
-    Rodewatch lässt Ihre Inhalte nicht verfallen und löscht sie nicht von selbst;
-    beim Löschen der App verschwindet ihr Container mit allem darin.</li>
+    <li>Das Logbuch behält die neuesten 200 Einträge. Der letzte Nachtbericht wird separat gespeichert. Beim Entfernen eines Logbucheintrags bleiben exportierte Kopien erhalten.</li>
     <li><strong>Support-E-Mail:</strong> nur so lange, wie wir sie zur
     Bearbeitung Ihrer Nachricht brauchen, und spätestens nach
     <strong>12 Monaten</strong> gelöscht — es sei denn, ein Gesetz verpflichtet
@@ -591,9 +487,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <h2 id="contact-de">Kontakt</h2>
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
 
-    <h2 id="ja">日本語</h2>
+    </section>
+
+  <section lang="ja">
+  <h2 id="ja">日本語</h2>
   <div class="sum">
-  <p><strong>Rodewatchは個人情報を一切収集しません。ひとつもです。一晩中、連続したGPSで錨泊を監視しますが、その処理はすべて時計の中で行われ、どこにも知らせません。錨アラームがネットワークを使うことはありません。バージョン1.7からは任意のスイッチがひとつだけあります — 風の予報です。オンにした場合に限り、現在地の予報をAppleの天気に問い合わせます。</strong></p>
+  <p><strong>錨泊アラームは端末上でGPSの測位結果を判定します。錨の位置、航跡、航海日誌を開発者に送信することはありません。</strong></p>
   </div>
 
   <h3>Rodewatchが求める許可</h3>
@@ -616,27 +515,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   心拍数その他の健康データを読み取ることはなく、自身の健康データを書き込むこともありません。
   <code>NSHealthUpdateUsageDescription</code>の文言は、HealthKitがこのキーの存在を必須と
   しているためだけに存在します。</p>
-  <h3>何が、どこに保存されるか</h3>
-  <ul>
-    <li>コンプリケーションと共有するApp Group内：錨の状態のスナップショット
-    （アラームの状態、錨からの現在の距離、設定した半径、タイムスタンプ）と、
-    再起動でカウントダウンを失わないためのレースタイマー。<strong>座標は含まれません。</strong></li>
-    <li>設定：標準の半径、アラームを発報させる連続確認の回数、フィートかメートルか、
-    スタートシーケンスの長さ。</li>
-    <li><strong>錨の位置と落水者マークはメモリ上にのみ保持され</strong>、セッションの間だけ
-    存在します。ディスクには書き込まれず、あとから復元することはできません。</li>
-  </ul>
-  <h3>ネットワークの利用：風の予報をオンにしない限り一切なし</h3>
-  <p>Rodewatchには独自のHTTPクライアントも、ソケットも、海図のダウンロードも、iCloud同期も、
-  解析も、第三者のSDKも、AISや船隊追跡の機能もありません。錨アラーム、振れ回りマップ、
-  スタートタイマー、落水者機能はすべて時計の中だけで動作します。</p>
-  <p><strong>風の予報（任意、バージョン1.7以降）。</strong>錨泊画面または設定でオンにするまで
-  <strong>オフ</strong>です。オンでアプリを開いている間、Rodewatchは現在地の1時間ごとの風の
-  予報をAppleのWeatherKitサービスに問い合わせます（1時間に1回、1日8回まで）。この通信は
-  時計からAppleへ直接送られ、<a href="https://www.apple.com/legal/privacy/">Appleの
-  プライバシーポリシー</a>に従います。私たちには届かず、誰が問い合わせたかをAppleが私たちに
-  伝えることもありません。航跡、設定した錨の位置、設定内容など、それ以外は何も送信されません。
-  オフにすれば、以後の問い合わせは行われません。</p>
+  <h3>端末に保存される位置情報</h3>
+  <p>錨泊監視中は、中断後に再開できるよう、錨の座標、監視半径、直近の測位結果、アラームの状態を保存します。直近の夜間レポートも保存します。航海日誌には、航跡の地点、時刻、ご自身で入力したメモを最大200泊分記録できます。落水者の位置マークは、そのセッション中だけメモリに保持されます。</p>
+  <h3>地図、購入、共有</h3>
+  <p>iPhoneまたはiPadで地図を開くと、表示範囲の地図画像をAppleから取得することがあります。購入と購入履歴の復元はApp Storeが処理します。GPXファイルには座標と時刻が含まれます。保存先や送信先はシステムの共有画面でご自身が選びます。Appleの天気予報機能はバージョン2.1で削除されました。この機能がある旧バージョンでは、有効にすると予報を取得するために現在地をAppleに送信します。 <a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a></p>
 
   <h2 id="who-ja">個人情報取扱事業者（管理者）</h2>
   <p>Rodewatchを開発・提供しているのは<strong>Berke Kahraman</strong>（トルコで登録された
@@ -654,7 +536,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p>個人情報保護法第17条・第21条に基づき、取得する情報とその<strong>利用目的</strong>は
   次のとおりです。目的外の利用は行いません。</p>
   <ul>
-    <li><strong>Rodewatchがお使いの時計に保持するもの</strong> — 当方はこれを取り扱って
+    <li><strong>端末上のRodewatchの記録</strong> — 当方はこれを取り扱って
     いません。当方に届かないからです。それはお客様の端末の中に、お客様の管理のもとにあり、
     アプリを削除すれば消えます。当方の側に取扱いがないため、当方について述べるべき法的根拠も
     ありません。</li>
@@ -697,10 +579,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>宛てに、ご希望の
   内容をお書きください。ご本人であることを確認できる範囲で、遅滞なく、原則として
   <strong>30日以内</strong>に対応します（GDPRでは1か月以内）。手数料はいただきません。</p>
-  <p><strong>ただし、実際にはそのほとんどに当方は必要ありません。</strong>Rodewatchが扱う
-  データはお使いの時計の中にあります。アプリの中で削除する、「設定」で許可を取り消す、
-  あるいはアプリを削除する — それで消えます。お求めいただいても、当方はそれを取り出すことも、
-  復元することも、お渡しすることもできません。複製を一度も持ったことがないからです。</p>
+  <p>新たな測位を止めるには、設定で位置情報の許可を取り消してください。保存済みの航跡は消去されません。アプリのローカルデータを削除しても、共有したGPXファイルや別の場所に保存したコピーは残ります。</p>
 
   <h2 id="complain-ja">苦情の申し立て</h2>
   <p>できればまず当方にお知らせください。たいていはそれが一番早い方法です。ただしその義務は
@@ -720,9 +599,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-ja">保有期間</h2>
   <ul>
-    <li><strong>お使いの時計の中：</strong>お客様がそこに置いておく限りです。Rodewatchは
-    お客様の内容を期限切れにしたり自動的に削除したりしません。アプリを削除すると、その
-    コンテナと中身がすべて消えます。</li>
+    <li>航海日誌には最新の200件が残ります。直近の夜間レポートは別に保存されます。日誌から項目を削除しても、書き出したコピーは削除されません。</li>
     <li><strong>サポートのメール：</strong>お客様のご連絡に対応するために必要な期間だけ
     保管し、遅くとも<strong>12か月</strong>以内に削除します。ただし、特定の記録をより長く
     保存することを法令が求める場合を除きます（たとえば、ご連絡が購入に関するものである
@@ -756,6 +633,8 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="contact-ja">お問い合わせ</h2>
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
+
+  </section>
 
   <p class="foot">© 2026 Berke Kahraman · Ayvalı Mah. Afra Cad. No: 3F,
   İç Kapı No: 104, 06010 Keçiören / Ankara, Türkiye ·
