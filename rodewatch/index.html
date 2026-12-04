@@ -1,26 +1,26 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rodewatch — the anchor alarm that can prove it was watching</title>
-<meta name="description" content="Every anchor alarm can lose GPS or be suspended without telling you. Rodewatch counts the minutes it was blind and exports the night as GPX.">
+<title>Rodewatch — anchor alarm and overnight GPS log</title>
+<meta name="description" content="See where the boat swung and when the GPS record has gaps. Rodewatch counts the minutes it was blind and exports the night as GPX.">
 <link rel="canonical" href="https://berkemd.github.io/wristsuite/rodewatch/">
 <meta name="theme-color" content="#0b0b14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rodewatch">
-<meta property="og:title" content="Rodewatch — the anchor alarm that can prove it was watching">
+<meta property="og:title" content="Rodewatch — anchor alarm and overnight GPS log">
 <meta property="og:url" content="https://berkemd.github.io/wristsuite/rodewatch/">
-<meta property="og:description" content="Counts the minutes the watch was blind. Draws the arc you actually swung. Exports the night as GPX. Tells you tonight's strongest gust. Apple Watch; the alarm works fully offline.">
+<meta property="og:description" content="Counts the minutes the watch was blind. Draws the arc you actually swung. Exports the night as GPX. Apple Watch; the alarm works fully offline.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Rodewatch — the anchor alarm that can prove it was watching">
+<meta name="twitter:title" content="Rodewatch — anchor alarm and overnight GPS log">
 <meta name="twitter:description" content="Counts the minutes the watch was blind. Draws the arc you actually swung. Exports the night as GPX.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication",
- "name":"Rodewatch: Anchor & Race",
+ "name":"Rodewatch: Anchor Alarm",
  "applicationCategory":"NavigationApplication",
  "operatingSystem":"watchOS, iOS",
  "description":"Anchor watch for Apple Watch with drag alarm, race start sequences and man overboard. The Night Report records the minutes the watch lost its GPS fix, the arc the boat actually swung, and exports the night as GPX.",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
  "author":{"@type":"Person","name":"Berke Kahraman"},
- "featureList":["Anchor drag alarm","Swing map","Scope helper","Race start sequence","Man overboard","Night Report with blind-minute count","GPX export","Optional wind forecast: tonight's strongest gust and wind shifts (Apple Weather)","Anchor alarm works fully offline"]}
+ "featureList":["Anchor drag alarm","Swing map","Scope helper","Race start sequence","Man overboard","Night Report with blind-minute count","GPX export","Anchor alarm works fully offline"]}
 </script>
 <style>
 :root{--bg:#0b0b14;--ink:#f3f0ea;--dim:#b9b5c8;--acc:#3ee0f8;--line:#23203a;--card:#14131f}
@@ -34,6 +34,8 @@ h3{font-size:1rem;margin:22px 0 6px}
 p,li{color:var(--dim)}
 .lede{font-size:1.12rem;color:var(--ink);margin:0 0 28px}
 a{color:var(--acc)}
+.store{display:inline-block;padding:10px 16px;border-radius:9px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none}
+.store:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
 .quote{border-left:3px solid var(--acc);padding:2px 0 2px 18px;margin:18px 0;color:var(--ink);font-style:italic}
 .quote cite{display:block;font-style:normal;font-size:.85rem;color:var(--dim);margin-top:8px}
@@ -47,22 +49,12 @@ td.y{color:#7fe0a8}
 footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:.85rem;color:#6f6a80}
 </style></head><body><div class="wrap">
 
-<h1>The anchor alarm that can prove it was watching</h1>
-<p class="langs">Apple Watch · English · Deutsch · Türkçe · 日本語</p>
+<h1>Your overnight anchor watch</h1>
+<p class="langs">iPhone, iPad and Apple Watch · English · Deutsch · Türkçe · 日本語</p>
 
-<p class="lede">Every anchor alarm shares one silent failure: it can lose the GPS
-fix, be suspended by the system, or quietly stop — and you find out in the
-morning, if at all. Rodewatch is built around that problem.</p>
+<p class="lede">At anchor overnight, a gap in GPS coverage can leave part of the watch unobserved. In the morning, Rodewatch shows when it had a fix and where the record has gaps.</p>
 
-<div class="quote">
-An anchor watch “may stop functioning correctly without one becoming aware of
-it, may temporarily lose GPS signal, or may even be terminated.”
-<cite>— from an independent feature survey of 50+ anchor alarm apps</cite>
-</div>
-
-<p>That sentence is the category describing its own worst flaw. Every app in it
-can fail without saying so. <strong>Rodewatch is the one that counts how long it
-failed and shows you in the morning.</strong></p>
+<p><a class="store" href="https://apps.apple.com/app/id6796814335">View Rodewatch on the App Store</a></p>
 
 <h2>The Night Report</h2>
 <p>Disarm at breakfast and Rodewatch shows the night it actually kept:</p>
@@ -99,7 +91,6 @@ sell.</p>
 <tr><td>Scope helper</td><td class="y">✓</td><td></td></tr>
 <tr><td>Race start (5-3-1, haptic, sync-to-minute)</td><td class="y">✓</td><td></td></tr>
 <tr><td>Man overboard — bearing and distance back</td><td class="y">✓</td><td></td></tr>
-<tr><td>Wind tonight — strongest gust, when, and wind shifts (optional)</td><td class="y">✓</td><td></td></tr>
 <tr><td>Morning summary: furthest, average, alarms, duration</td><td class="y">✓</td><td></td></tr>
 <tr><td>Minutes the watch was blind</td><td></td><td class="y">Pro</td></tr>
 <tr><td>True swung arc and circle usage</td><td></td><td class="y">Pro</td></tr>
@@ -108,15 +99,8 @@ sell.</p>
 <p>The alarm is a safety feature. Putting a safety feature behind a paywall is a
 decision we were not willing to make, so we didn’t.</p>
 
-<h2>Private by default</h2>
-<p>The anchor alarm, swing map, race timer and man-overboard <strong>never use
-the network</strong>. There is no HTTP client of our own, no analytics, no
-third-party SDK, no AIS or fleet-tracking feature, no account and no sign-in.
-Nothing leaves the watch on its own.</p>
-<p>The one exception is a switch you have to turn on: the <strong>wind
-forecast</strong> (version 1.7). When it is on and the app is open, the watch asks
-Apple Weather for the forecast at your position — at most once an hour. The
-request goes to Apple, never to us; your track and anchor position are not sent.</p>
+<h2>Where your track goes</h2>
+<p>The anchor alarm works offline. Rodewatch keeps the anchor position and night report on your device. Viewing an Apple map can load imagery for the area on screen. A GPX export contains coordinates and times. You choose its destination in the share sheet.</p>
 <p><a href="privacy.html">Full privacy policy</a></p>
 
 <h2>Honest limits</h2>
