@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trailhome — Privacy Policy</title>
-<meta name="description" content="Trailhome leaves a breadcrumb trail home, warns on falling pressure and says “leave now” before dark — no maps or signal needed. Privacy policy.">
+<meta name="description" content="How Trailhome stores GPS trails on your device, uses Apple services, and handles backups and sharing.">
 <link rel="canonical" href="https://berkemd.github.io/wristsuite/trailhome/privacy.html">
 <meta name="theme-color" content="#0b0b14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trailhome">
 <meta property="og:title" content="Trailhome — Privacy Policy">
 <meta property="og:url" content="https://berkemd.github.io/wristsuite/trailhome/privacy.html">
-<meta property="og:description" content="Trailhome leaves a breadcrumb trail home, warns on falling pressure and says “leave now” before dark — no maps or signal needed. Privacy policy.">
+<meta property="og:description" content="How Trailhome stores GPS trails on your device, uses Apple services, and handles backups and sharing.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Trailhome — Privacy Policy">
-<meta name="twitter:description" content="Trailhome leaves a breadcrumb trail home, warns on falling pressure and says “leave now” before dark — no maps or signal needed. Privacy policy.">
+<meta name="twitter:description" content="How Trailhome stores GPS trails on your device, uses Apple services, and handles backups and sharing.">
 <style>
 body{background:#0b0b14;color:#f3f0ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:0}
 .wrap{max-width:680px;margin:0 auto;padding:44px 24px 80px}
@@ -36,7 +36,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 <div class="wrap">
   <p class="back"><a href="index.html">← Trailhome</a></p>
   <h1>Privacy Policy / Gizlilik Politikası</h1>
-  <p class="lang"><em>Last updated / Son güncelleme: September 24, 2026 · 24 Eylül 2026</em><br>
+  <p class="lang"><em>Last updated / Son güncelleme: December 4, 2026 · 4 Aralık 2026</em><br>
   English below, Türkçesi aşağıda, Deutsch weiter unten, 日本語は最後にあります。
   All four versions say the same thing; if they ever differ, the English text is
   the reference. /
@@ -47,62 +47,29 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="en" style="border-top:none;padding-top:0">English</h2>
   <div class="sum">
-  <p><strong>Trailhome collects no data. None. It records a breadcrumb trail so it can point you back — in the watch's memory, not on a server, and not even on disk. Your trail never leaves the watch. From version 1.6 there is one optional switch — the forecast — which, only if you turn it on, asks Apple Weather for the forecast at your position.</strong></p>
+  <p><strong>Trailhome records GPS points on your device. The developer operates no route server. In version 2.1, qualifying completed walks are saved on iPhone and iPad. The sections about version 2.2 describe the proposed update.</strong></p>
   </div>
 
   <h3>What Trailhome asks for</h3>
   <ul>
-    <li><strong>Precise location</strong>
-    (<code>NSLocationWhenInUseUsageDescription</code>), plus background location
-    updates <em>while a guard session is running</em>. Precise is not a luxury
-    here: the app records a breadcrumb every ~10 m and steers you back along it,
-    so a coarse fix would point you at the wrong ridge. Background delivery is
-    switched on only while the session is armed, because the trail has to keep
-    growing with your wrist down.</li>
-    <li><strong>Motion &amp; Fitness</strong>
-    (<code>NSMotionUsageDescription</code>) to read the watch's
-    <strong>barometer</strong>, at most once every five minutes, so the app can
-    warn you about fast-falling pressure. Pressure samples are classified on the
-    watch and are not stored beyond the session.</li>
+    <li>Precise location (<code>NSLocationWhenInUseUsageDescription</code>) provides the current fix for the display and navigation. A guard records points as you move; background location updates are enabled during the guard. Following a recorded trail requires GPS reception but no mobile data.</li>
+    <li>Motion &amp; Fitness (<code>NSMotionUsageDescription</code>) lets a supported device use its barometer. Pressure readings feed the local trend estimate at most once every five minutes.</li>
     <li><strong>Health (HealthKit)</strong> — for one narrow reason, explained
     below.</li>
     <li><strong>Notifications</strong>, for the storm and daylight warnings.
     Scheduled locally; no push server exists.</li>
   </ul>
   <h3>HealthKit: write-only, and only a workout session</h3>
-  <p>watchOS will suspend an app seconds after your wrist drops unless a workout
-  session is running — which would silently stop the trail recording, in the
-  exact situation the app exists for. So Trailhome starts a
-  <strong>hiking workout session</strong>. It requests permission to write
-  <em>workout type</em> and <strong>nothing else</strong>, and it requests
-  <strong>no read access at all</strong>. It does not read your heart rate,
-  your steps, your energy or any other health data — the code asks for an empty
-  read set. The <code>NSHealthUpdateUsageDescription</code> string exists only
-  because HealthKit requires the key to be present.</p>
+  <p>HealthKit applies only to Apple Watch. The watch starts an outdoor hiking workout session so recording can continue with your wrist down. It requests permission to write the workout type and requests no read types. Trailhome does not read heart rate, steps or energy. On iPhone and iPad, background recording uses location services without a HealthKit workout. The Watch permission prompt uses <code>NSHealthUpdateUsageDescription</code>.</p>
   <h3>What is stored, and where</h3>
   <ul>
-    <li><strong>The breadcrumb trail is held in memory only.</strong> It is not
-    written to disk, not backed up and not exported. Close the session and it is
-    gone with it.</li>
-    <li>What <em>is</em> saved, in the app group shared with the complication,
-    is a small status summary: whether the guard is on, your daylight-margin
-    status, the "leave by" time, today's sunset time, the pressure trend
-    category, the remaining distance and a timestamp. <strong>No
-    coordinates.</strong></li>
-    <li>Your settings: units, extra buffer minutes, storm and daylight alert
-    switches.</li>
+    <li><strong>Version 2.1.</strong> The current track is held in memory. When a guard ends on iPhone or iPad, the app saves walks with at least two accepted points and 50 m of movement, including without Pro. The archive contains coordinates, timestamps, elevation where available, distance, climb and moving time. The 2.1 watch app has no completed-walk archive.</li>
+    <li><strong>Proposed version 2.2.</strong> On iOS and watchOS the app periodically writes the current track and backtracking progress to a local recovery file. On reopening, a checkpoint up to 12 hours old can resume. An older one is cleared after processing; on iPhone or iPad a qualifying walk is archived first. Ending a guard clears its checkpoint. Saving a pin stores its coordinates, type, optional label, creation time, accuracy and available altitude on the device.</li>
+    <li>Settings and a short status summary are stored locally. The complication summary contains timing, distance and status without route coordinates. In the proposed 2.2 update, an enabled Live Activity can show guidance, distance and alerts on the Lock Screen or Dynamic Island.</li>
   </ul>
-  <h3>Network use: none, unless you turn on the forecast</h3>
-  <p>Trailhome has no HTTP client of its own, no sockets, no map tile download,
-  no iCloud sync, no analytics and no third-party SDK. Bearing, distance,
-  daylight and the barometer storm watch are computed on the watch.</p>
-  <p><strong>Forecast (optional, version 1.6 and later).</strong> It is
-  <strong>off</strong> until you turn it on, on the Sky page or in Settings.
-  While it is on and the app is open, Trailhome asks Apple's WeatherKit service
-  for the hourly forecast at your current position — at most once an hour and
-  eight times a day. The request goes from your watch to Apple, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>;
-  it never reaches us, and Apple does not tell us who asked. Your trail is not
-  sent. Turn the switch off and no request is made again.</p>
+  <h3>Apple services and sharing</h3>
+  <p>With Pro in version 2.1, opening a saved walk on a map uses Apple MapKit. Apple may receive requests for map content covering the area displayed. The route line is drawn from saved points. Exporting GPX hands coordinates, timestamps and available elevation to the destination you select in the system share sheet. The proposed 2.2 update also lets you share a trip-card image of your route and statistics or copy or share your current coordinates, including an Apple Maps link. The recipient or service controls its copy.</p>
+  <p>The optional forecast is off by default. When enabled, WeatherKit sends the location needed for the forecast to Apple. Turning the forecast off stops new forecast requests. Map and weather requests are subject to <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. Trailhome has no developer-operated route sync or analytics service.</p>
 
 
   <h2 id="who-en">Who is responsible</h2>
@@ -118,10 +85,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="basis-en">Legal basis for anything that happens</h2>
   <ul>
-    <li><strong>Whatever Trailhome keeps on your watch</strong> — we are not
-    processing it, because it never reaches us. It sits in your device, under
-    your control, and is gone when you delete the app. There is no legal basis
-    to state for us, because there is no processing by us.</li>
+    <li><strong>On-device navigation.</strong> The app processes location on your device to record walks and provide guidance. The developer does not receive those records through the app. Apple services, exports you initiate and messages to support are described separately.</li>
     <li><strong>Location, Motion and Health permissions</strong> — each is
     granted by you in a system prompt and revocable at any time in Settings;
     consent, GDPR Art. 6(1)(a) and, because a workout session touches health
@@ -133,10 +97,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     taken at your request) and Art. 6(1)(f) (our legitimate interest in
     supporting the people who bought the app). Under KVKK, Art. 5(2)(c) and
     5(2)(f).</li>
-    <li><strong>Your purchase</strong> — the sale is a contract between you and
-    Apple. Apple is the merchant of record and its own controller; we receive
-    no name, address, email or payment detail from it, only anonymous sales
-    totals in App Store Connect.</li>
+    <li><strong>Your purchase.</strong> Apple is the merchant of record and acts as its own controller. StoreKit on your device checks purchase entitlements. Apple provides sales reports to the developer; we do not receive your name, address, email or payment details from Apple for the purchase.</li>
   </ul>
   <p>There is no automated decision-making and no profiling of any kind, in the
   sense of GDPR Art. 22 or KVKK Art. 11(g).</p>
@@ -158,11 +119,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   month (GDPR Art. 12(3)); KVKK applications are answered within 30 days under
   the Communiqué on the Procedures and Principles of Application to the Data
   Controller. There is no charge.</p>
-  <p><strong>In practice, for most of it you do not need us.</strong> The data
-  Trailhome works with lives on your watch. Delete it in the app, revoke a
-  permission in Settings, or delete the app — and it is gone. We could not
-  retrieve, restore or hand it over even if you asked us to, because we never
-  had a copy.</p>
+  <p><strong>Control on your device.</strong> Revoking location permission stops new location access and leaves previously saved walks and pins in place. Version 2.1 has no individual-walk delete control. To remove the local archive, delete the app and its data from the device where you recorded it. Offloading the app preserves its documents. In the proposed 2.2 update, individual pins can be removed. Manage backups separately and delete any exported files or ask recipients to remove their copies.</p>
 
   <h2 id="complain-en">Complaining about us</h2>
   <p>Tell us first if you can — it is usually faster. But you do not have to,
@@ -179,22 +136,18 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-en">How long anything is kept</h2>
   <ul>
-    <li><strong>On your watch:</strong> for as long as you keep it there. Trailhome
-    does not expire or auto-delete your content; deleting the app removes its
-    container and everything in it.</li>
+    <li><strong>Local retention.</strong> The archive keeps the newest 200 qualifying walks. A newer walk displaces the oldest at capacity. In the proposed 2.2 update, a newly saved car pin replaces the previous car pin. Clearing the recovery file does not erase an archived walk.</li>
     <li><strong>Support email:</strong> kept only as long as we need it to deal
     with your message, and deleted within 12 months at the latest — unless a law
     requires us to keep a specific record longer (for example Turkish tax and
     commercial bookkeeping rules, if your message relates to a purchase).</li>
-    <li><strong>Everything else:</strong> nothing, because there is nothing. We
-    run no database, keep no backup of your content, and write no log file that
-    contains your data.</li>
+    <li><strong>Backups.</strong> The developer keeps no backup. System device backups, including iCloud Backup when enabled, may contain app data. You control these backups in device or computer backup settings. Removing app data from one device does not remove existing backups or shared copies.</li>
   </ul>
 
   <h2 id="transfer-en">International transfers</h2>
   <ul>
-    <li>We do not transfer your data anywhere, because we do not receive it.</li>
-    <li><strong>Email is the one exception.</strong> If you write to us, your
+    <li>The developer runs no service that transfers your recorded walks. Apple map, weather and purchase services may process their own requests. Sharing sends the selected content to the recipient you choose.</li>
+    <li><strong>Support email.</strong> If you write to us, your
     message reaches us in <strong>Türkiye</strong> — outside the EEA and the UK,
     and Türkiye has no EU adequacy decision. That transfer happens because you
     chose to contact us and is necessary to answer you (GDPR Art. 49(1)(b)). We
@@ -203,9 +156,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   </ul>
 
   <h2 id="children-en">Children</h2>
-  <p>Trailhome is rated 4+ and is not directed at children in particular. It
-  collects nothing from anyone, children included, so no parental consent
-  mechanism is needed or offered.</p>
+  <p>Trailhome is rated 4+ and is not directed specifically at children. The same location permissions, local storage and optional sharing described above apply regardless of age.</p>
 
   <h2 id="changes-en">Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address
@@ -217,61 +168,29 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="tr">Türkçe</h2>
   <div class="sum">
-  <p><strong>Trailhome hiçbir veri toplamaz. Hiç. Seni geri götürebilmek için bir iz kaydı tutar — sunucuda değil, diskte bile değil, saatin belleğinde. İzin saatten hiç çıkmaz. 1.6 sürümünden itibaren isteğe bağlı tek bir anahtar var — hava tahmini — ve yalnız sen açarsan, konumunun tahminini Apple Hava Durumu'ndan ister.</strong></p>
+  <p><strong>Trailhome GPS noktalarını cihazında kaydeder. Geliştirici bir rota sunucusu işletmez. 2.1 sürümünde koşulları karşılayan tamamlanmış yürüyüşler iPhone ve iPad’de saklanır. 2.2 ile ilgili bölümler hazırlanan güncellemeyi anlatır.</strong></p>
   </div>
 
   <h3>Trailhome ne istiyor</h3>
   <ul>
-    <li><strong>Hassas konum</strong>
-    (<code>NSLocationWhenInUseUsageDescription</code>) ve <em>nöbet açıkken</em>
-    arka planda konum güncellemesi. Hassaslık burada lüks değil: uygulama her
-    ~10 metrede bir iz noktası bırakır ve seni o iz üzerinden geri götürür;
-    kaba bir konum seni yanlış sırta yönlendirir. Arka plan teslimi yalnız nöbet
-    açıkken devrededir, çünkü bileğin düştüğünde de izin büyümeye devam etmesi
-    gerekir.</li>
-    <li><strong>Hareket ve Fitness</strong>
-    (<code>NSMotionUsageDescription</code>) — saatin <strong>barometresini</strong>
-    en fazla beş dakikada bir okumak ve hızlı düşen basınca karşı seni
-    uyarabilmek için. Basınç örnekleri saatin üzerinde sınıflandırılır ve seans
-    dışına saklanmaz.</li>
+    <li>Hassas konum (<code>NSLocationWhenInUseUsageDescription</code>), ekranda konumunu göstermek ve yönlendirme için kullanılır. Nöbet sırasında hareket ettikçe iz noktaları kaydedilir ve arka planda konum güncellemeleri açılır. Kaydettiğin izi takip etmek için GPS sinyali gerekir; mobil veri gerekmez.</li>
+    <li>Hareket ve Fitness (<code>NSMotionUsageDescription</code>) izni, desteklenen cihazın barometresini kullanmaya yarar. Basınç eğilimi cihazda değerlendirilir; ölçümler bu değerlendirmeye en sık beş dakikada bir eklenir.</li>
     <li><strong>Sağlık (HealthKit)</strong> — tek ve dar bir sebeple; aşağıda
     anlatılıyor.</li>
     <li><strong>Bildirimler</strong> — fırtına ve gün ışığı uyarıları için.
     Yerel planlanır; push sunucusu yoktur.</li>
   </ul>
   <h3>HealthKit: yalnız yazma, o da sadece antrenman seansı</h3>
-  <p>watchOS, bir antrenman seansı çalışmıyorsa bileğin düştükten saniyeler
-  sonra uygulamayı askıya alır — yani iz kaydı, tam da uygulamanın var olma
-  sebebi olan durumda sessizce durur. Bu yüzden Trailhome bir
-  <strong>yürüyüş antrenman seansı</strong> başlatır. <em>Antrenman türü</em>
-  yazma izni ister, <strong>başka hiçbir şey</strong>; ve
-  <strong>hiçbir okuma izni istemez</strong>. Nabzını, adımını, enerjini ya da
-  başka bir sağlık verini okumaz — kod, okuma kümesini boş gönderir.
-  <code>NSHealthUpdateUsageDescription</code> metni yalnızca HealthKit bu
-  anahtarın bulunmasını zorunlu kıldığı için vardır.</p>
+  <p>HealthKit yalnız Apple Watch’ta kullanılır. Saat, bileğini indirdiğinde kaydın sürebilmesi için açık havada yürüyüş antrenmanı oturumu başlatır. Yalnızca antrenman türünü yazma izni ister. Herhangi bir sağlık verisini okumak için izin istemez; nabız, adım ve enerji verilerini okumaz. iPhone ve iPad’de arka plan kaydı konum servislerini kullanır. Saatteki izin açıklaması <code>NSHealthUpdateUsageDescription</code> anahtarını kullanır.</p>
   <h3>Ne saklanıyor, nerede</h3>
   <ul>
-    <li><strong>İz kaydı yalnızca bellekte tutulur.</strong> Diske yazılmaz,
-    yedeklenmez, dışa aktarılmaz. Seansı kapattığında onunla birlikte gider.</li>
-    <li>Komplikasyonla paylaşılan uygulama grubunda <em>saklanan</em> şey küçük
-    bir durum özetidir: nöbet açık mı, gün ışığı payı durumu, "en geç dönüş"
-    saati, bugünün gün batımı, basınç eğilimi kategorisi, kalan mesafe ve bir
-    zaman damgası. <strong>Koordinat yok.</strong></li>
-    <li>Ayarların: birim, ek tampon dakikası, fırtına ve gün ışığı uyarı
-    anahtarları.</li>
+    <li><strong>2.1 sürümü.</strong> Etkin yürüyüşün izi bellekte tutulur. iPhone veya iPad’de nöbet sona erdiğinde, kabul edilmiş en az iki noktası ve en az 50 m hareketi olan yürüyüş kaydedilir. Bu kayıt için Pro gerekmez. Arşivde koordinatlar, zaman damgaları, varsa rakım, mesafe, tırmanış ve hareket süresi bulunur. 2.1 saat uygulamasında tamamlanmış yürüyüş arşivi yoktur.</li>
+    <li><strong>Hazırlanan 2.2 sürümü.</strong> iOS ve watchOS’ta etkin iz ve dönüşteki ilerleme düzenli olarak yerel bir kurtarma dosyasına yazılır. Uygulama yeniden açıldığında en fazla 12 saatlik kayda devam edilebilir. Daha eski dosya işlendikten sonra silinir; iPhone veya iPad’de koşulları karşılayan yürüyüş önce arşivlenir. Nöbeti sonlandırmak kurtarma dosyasını temizler. Kaydettiğin iğnenin koordinatı, türü, varsa adı, oluşturulma zamanı, konum doğruluğu ve varsa rakımı cihazda saklanır.</li>
+    <li>Ayarlar ve kısa bir durum özeti cihazda tutulur. Saat kadranındaki komplikasyonun özeti, süre, mesafe ve durum bilgileri içerir; rota koordinatlarını içermez. Hazırlanan 2.2 sürümünde etkinleştirilen Canlı Etkinlik, Kilitli Ekran’da veya Dynamic Island’da yön, mesafe ve uyarıları gösterebilir.</li>
   </ul>
-  <h3>Ağ kullanımı: hava tahminini açmadıkça hiç yok</h3>
-  <p>Trailhome'un kendine ait HTTP istemcisi, soketi, harita karosu indirmesi,
-  iCloud eşitlemesi, analitiği ya da üçüncü taraf SDK'sı yoktur. Yön, mesafe,
-  gün ışığı ve barometreyle fırtına takibi saatin üzerinde hesaplanır.</p>
-  <p><strong>Hava tahmini (isteğe bağlı, 1.6 ve sonrası).</strong> Sen Gök
-  sayfasından ya da Ayarlar'dan açana kadar <strong>kapalıdır</strong>. Açıkken
-  ve uygulama ekrandayken Trailhome, bulunduğun konum için saatlik tahmini
-  Apple'ın WeatherKit servisinden ister — saatte en çok bir, günde en çok sekiz
-  kez. İstek saatinden Apple'a gider ve
-  <a href="https://www.apple.com/legal/privacy/">Apple'ın gizlilik
-  politikasına</a> tabidir; bize hiç ulaşmaz ve Apple kimin sorduğunu bize
-  bildirmez. İzin gönderilmez. Anahtarı kapattığında bir daha istek yapılmaz.</p>
+  <h3>Apple hizmetleri ve paylaşım</h3>
+  <p>2.1’de Pro ile kayıtlı yürüyüşün haritasını açmak Apple MapKit’i kullanır. Apple görüntülenen bölgenin harita içeriği için istek alabilir. Rota çizgisi kayıtlı noktalardan çizilir. GPX dışa aktarımında koordinatlar, zaman damgaları ve varsa rakım, sistemin paylaşım menüsünde seçtiğin hedefe gider. Hazırlanan 2.2 sürümünde rota çizimi ve istatistikleri içeren yürüyüş kartını paylaşabilir, güncel koordinatlarını Apple Haritalar bağlantısıyla kopyalayabilir veya gönderebilirsin. Gönderilen kopyayı alıcı veya seçtiğin hizmet yönetir.</p>
+  <p>İsteğe bağlı hava tahmini başlangıçta kapalıdır. Açarsan WeatherKit tahmin için gereken konumu Apple’a gönderir. Kapattığında yeni tahmin isteği yapılmaz. Harita ve hava durumu istekleri <a href="https://www.apple.com/legal/privacy/">Apple’ın gizlilik politikasına</a> tabidir. Geliştirici rota eşitleme veya analitik hizmeti işletmez.</p>
 
 
   <h2 id="who-tr">Veri sorumlusu kim</h2>
@@ -287,10 +206,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="basis-tr">Hukuki dayanak</h2>
   <ul>
-    <li><strong>Trailhome'in saatinde tuttuğu her şey</strong> — bunu biz
-    <em>işlemiyoruz</em>, çünkü bize hiç ulaşmıyor. Veri senin cihazında, senin
-    denetiminde durur ve uygulamayı sildiğinde gider. Bizim tarafımızda bir
-    işleme olmadığı için belirtilecek bir hukuki sebep de yoktur.</li>
+    <li><strong>Cihazda yönlendirme.</strong> Uygulama, yürüyüş kaydı ve yönlendirme için konumu cihazında işler. Geliştirici bu kayıtları uygulama üzerinden almaz. Apple hizmetleri, başlattığın dışa aktarımlar ve destek yazışmaları ayrıca açıklanmıştır.</li>
     <li><strong>Konum, Hareket ve Sağlık izinleri</strong> — her biri sistem
     isteminde senin tarafından verilir ve Ayarlar'dan istediğin an geri alınır;
     bu rızadır (GDPR m.6(1)(a); antrenman seansı sağlık verisine dokunduğu için
@@ -300,10 +216,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     adresini ve yazdıklarını işleriz. Dayanak: KVKK m.5/2-(c) (sözleşmenin
     kurulması veya ifasıyla doğrudan ilgili olma) ve m.5/2-(f) (meşru menfaat);
     GDPR karşılığı m.6(1)(b) ve m.6(1)(f).</li>
-    <li><strong>Satın alman</strong> — satış sözleşmesi seninle Apple
-    arasındadır. Kayıtlı satıcı Apple'dır ve kendi veri sorumlusudur; bize adın,
-    adresin, e-postan ya da ödeme bilgin ulaşmaz — App Store Connect'te yalnız
-    kimliksiz satış toplamlarını görürüz.</li>
+    <li><strong>Satın alman.</strong> Kayıtlı satıcı Apple’dır ve kendi veri sorumlusudur. Cihazındaki StoreKit satın alma haklarını denetler. Apple geliştiriciye satış raporları sunar; satın alma nedeniyle Apple’dan adını, adresini, e-postanı veya ödeme bilgilerini almayız.</li>
   </ul>
   <p>Hiçbir otomatik karar verme ve hiçbir profilleme yoktur (KVKK m.11/1-(g),
   GDPR m.22).</p>
@@ -327,10 +240,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   adresine ne istediğini yaz. Başvuruna, Veri Sorumlusuna Başvuru Usul ve
   Esasları Hakkında Tebliğ uyarınca en geç <strong>30 gün</strong> içinde
   (GDPR kapsamında en geç bir ay içinde) ücretsiz olarak yanıt veririz.</p>
-  <p><strong>Aslında çoğu için bize ihtiyacın yok.</strong> Trailhome'in çalıştığı
-  veri saatinin üzerindedir. Uygulama içinden sil, Ayarlar'dan izni geri al ya
-  da uygulamayı kaldır — gider. İstesen bile geri getiremeyiz, veremeyiz;
-  çünkü bir kopyası bizde hiç olmadı.</p>
+  <p><strong>Cihazındaki kayıtları yönetme.</strong> Konum iznini geri almak yeni konum erişimini durdurur; önceden kaydedilen yürüyüşler ve iğneler yerinde kalır. 2.1’de yürüyüşleri tek tek silme denetimi yoktur. Yerel arşivi silmek için uygulamayı verileriyle birlikte kaydın bulunduğu cihazdan sil. iOS’un uygulamayı kaldırıp belgeleri saklayan seçeneği arşivi korur. Hazırlanan 2.2 sürümünde tek tek iğneler silinebilir. Yedekleri ayrıca yönet; dışa aktarılan dosyaları silmek veya alıcıdan kopyasını silmesini istemek ayrı işlemlerdir.</p>
 
   <h2 id="complain-tr">Şikâyet hakkı</h2>
   <p>Mümkünse önce bize yaz — genelde en hızlısı budur. Ama zorunlu değildir;
@@ -349,22 +259,18 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-tr">Saklama süreleri</h2>
   <ul>
-    <li><strong>Saatinde:</strong> sen orada tuttuğun sürece. Trailhome içeriğini
-    kendiliğinden silmez; uygulamayı kaldırdığında konteyneri ve içindeki her
-    şey birlikte silinir.</li>
+    <li><strong>Yerel saklama.</strong> Arşiv en yeni 200 uygun yürüyüşü tutar. Sınır dolduğunda en eski yürüyüşün yerini yenisi alır. Hazırlanan 2.2 sürümünde yeni araba iğnesi öncekinin yerini alır. Kurtarma dosyasının silinmesi arşivdeki yürüyüşü silmez.</li>
     <li><strong>Destek e-postası:</strong> yalnız mesajını sonuçlandırmak için
     gereken süre boyunca saklanır ve en geç <strong>12 ay</strong> içinde
     silinir — bir kanun daha uzun saklamayı zorunlu kılmadıkça (örneğin mesajın
     bir satın almayla ilgiliyse vergi ve ticari defter mevzuatı).</li>
-    <li><strong>Geri kalan her şey:</strong> yok, çünkü hiçbir şey yok.
-    Veritabanı çalıştırmıyoruz, içeriğinin yedeğini tutmuyoruz ve içinde verin
-    geçen bir günlük dosyası yazmıyoruz.</li>
+    <li><strong>Yedekler.</strong> Geliştirici yedek tutmaz. Aygıtın sistem yedekleri ve etkinleştirdiysen iCloud Yedekleme uygulama verilerini içerebilir. Bunları cihazının veya bilgisayarının yedekleme ayarlarından yönetebilirsin. Uygulama verilerini bir cihazdan silmek, mevcut yedekleri ve paylaşılan kopyaları silmez.</li>
   </ul>
 
   <h2 id="transfer-tr">Yurt dışına aktarım</h2>
   <ul>
-    <li>Verini hiçbir yere aktarmıyoruz, çünkü bize hiç ulaşmıyor.</li>
-    <li><strong>Tek istisna e-postadır.</strong> Bize yazarsan mesajın
+    <li>Geliştirici kayıtlı yürüyüşlerini aktaran bir hizmet işletmez. Apple’ın harita, hava durumu ve satın alma hizmetleri kendi isteklerini işleyebilir. Paylaşımı başlattığında seçtiğin içerik belirlediğin alıcıya gider.</li>
+    <li><strong>Destek e-postası.</strong> Bize yazarsan mesajın
     <strong>Türkiye'ye</strong> ulaşır; Türkiye AEA ve BK dışındadır ve AB
     yeterlilik kararı yoktur. Bu aktarım, sen bizimle iletişim kurmayı seçtiğin
     için gerçekleşir ve sana yanıt verebilmek için gereklidir (GDPR m.49(1)(b);
@@ -374,9 +280,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   </ul>
 
   <h2 id="children-tr">Çocuklar</h2>
-  <p>Trailhome 4+ yaş derecelidir ve özellikle çocuklara yönelik değildir. Çocuklar
-  dahil hiç kimseden veri toplamadığı için ebeveyn onayı mekanizması ne gerekir
-  ne de sunulur.</p>
+  <p>Trailhome’un yaş derecelendirmesi 4+ olup uygulama özellikle çocuklara yönelik değildir. Yukarıda açıklanan konum izinleri, yerel saklama ve isteğe bağlı paylaşım her yaş için geçerlidir.</p>
 
   <h2 id="changes-tr">Politika değişirse</h2>
   <p>Bu politika değişirse yeni sürüm, yürürlüğe girmeden <em>önce</em> bu
@@ -388,70 +292,29 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="de">Deutsch</h2>
   <div class="sum">
-  <p><strong>Trailhome erfasst keine Daten. Keine. Die App zeichnet eine Brotkrumenspur auf, um Ihnen den Weg zurück zeigen zu können — im Arbeitsspeicher der Uhr, nicht auf einem Server und nicht einmal auf dem Datenträger. Ihre Spur verlässt nie die Uhr. Ab Version 1.6 gibt es einen einzigen optionalen Schalter — die Vorhersage —, der nur dann, wenn Sie ihn einschalten, bei Apple Wetter die Vorhersage für Ihre Position abruft.</strong></p>
+  <p><strong>Trailhome zeichnet GPS-Punkte auf Ihrem Gerät auf. Der Entwickler betreibt keinen Server für Routen. Version 2.1 speichert auf iPhone und iPad abgeschlossene Wanderungen, die die unten genannten Voraussetzungen erfüllen. Die Angaben zu Version 2.2 betreffen das geplante Update.</strong></p>
   </div>
 
   <h3>Worum Trailhome bittet</h3>
   <ul>
-    <li><strong>Genauer Standort</strong>
-    (<code>NSLocationWhenInUseUsageDescription</code>), dazu
-    Standortaktualisierungen im Hintergrund, <em>solange eine Wache
-    läuft</em>. „Genau“ ist hier kein Luxus: Die App setzt etwa alle 10 m eine
-    Brotkrume und führt Sie an ihr entlang zurück; eine grobe Ortung würde Sie
-    auf den falschen Grat schicken. Die Zustellung im Hintergrund wird nur
-    aktiviert, solange die Wache scharf ist, weil die Spur auch bei gesenktem
-    Handgelenk weiterwachsen muss.</li>
-    <li><strong>Bewegung &amp; Fitness</strong>
-    (<code>NSMotionUsageDescription</code>), um das <strong>Barometer</strong>
-    der Uhr auszulesen, höchstens alle fünf Minuten, damit die App Sie vor
-    schnell fallendem Luftdruck warnen kann. Die Druckmesswerte werden auf der
-    Uhr klassifiziert und über die Sitzung hinaus nicht gespeichert.</li>
+    <li>Der genaue Standort (<code>NSLocationWhenInUseUsageDescription</code>) dient der Anzeige und Orientierung. Während einer aktiven Wache zeichnet die App unterwegs Wegpunkte auf und aktiviert Standortupdates im Hintergrund. Um der gespeicherten Spur zu folgen, brauchen Sie GPS-Empfang, aber keine mobilen Daten.</li>
+    <li>Mit Bewegung &amp; Fitness (<code>NSMotionUsageDescription</code>) nutzt die App das Barometer unterstützter Geräte. Höchstens alle fünf Minuten fließt ein Druckmesswert in die lokale Trendberechnung ein.</li>
     <li><strong>Gesundheit (HealthKit)</strong> — aus einem einzigen, eng
     begrenzten Grund, siehe unten.</li>
     <li><strong>Mitteilungen</strong>, für die Sturm- und
     Tageslichtwarnungen. Lokal geplant; es existiert kein Push-Server.</li>
   </ul>
   <h3>HealthKit: nur schreibend, und nur eine Trainingssitzung</h3>
-  <p>watchOS suspendiert eine App Sekunden nachdem Sie das Handgelenk senken,
-  sofern keine Trainingssitzung läuft — was die Spuraufzeichnung stillschweigend
-  beenden würde, und zwar genau in der Situation, für die es die App gibt.
-  Deshalb startet Trailhome eine <strong>Wander-Trainingssitzung</strong>. Sie
-  bittet um die Berechtigung, den <em>Trainingstyp</em> zu schreiben, und um
-  <strong>nichts sonst</strong>, und sie fordert <strong>überhaupt keinen
-  Lesezugriff</strong> an. Sie liest weder Ihre Herzfrequenz noch Ihre
-  Schritte, Ihren Energieverbrauch oder irgendwelche anderen Gesundheitsdaten —
-  der Code fragt eine leere Lesemenge ab. Die Zeichenkette
-  <code>NSHealthUpdateUsageDescription</code> existiert nur, weil HealthKit das
-  Vorhandensein des Schlüssels verlangt.</p>
+  <p>HealthKit wird ausschließlich auf der Apple Watch verwendet. Eine Outdoor-Wandertrainingseinheit ermöglicht die Aufzeichnung bei gesenktem Handgelenk. Die App bittet nur um Schreibzugriff für den Trainingstyp und fordert keinerlei Lesezugriff an. Sie liest weder Herzfrequenz noch Schritte oder Energieverbrauch. Auf iPhone und iPad verwendet die Hintergrundaufzeichnung die Ortungsdienste. Der Hinweis zur Watch-Berechtigung verwendet <code>NSHealthUpdateUsageDescription</code>.</p>
   <h3>Was gespeichert wird, und wo</h3>
   <ul>
-    <li><strong>Die Brotkrumenspur liegt ausschließlich im
-    Arbeitsspeicher.</strong> Sie wird nicht auf den Datenträger geschrieben,
-    nicht gesichert und nicht exportiert. Beenden Sie die Sitzung, ist sie mit
-    ihr verschwunden.</li>
-    <li>Gespeichert wird — in der mit der Komplikation geteilten App-Gruppe —
-    eine kleine Statuszusammenfassung: ob die Wache läuft, Ihr
-    Tageslicht-Status, die Zeit „Aufbruch bis“, der heutige Sonnenuntergang,
-    die Kategorie des Drucktrends, die verbleibende Entfernung und ein
-    Zeitstempel. <strong>Keine Koordinaten.</strong></li>
-    <li>Ihre Einstellungen: Einheiten, Extra-Puffer in Minuten, Schalter für
-    Sturm- und Tageslichtwarnungen.</li>
+    <li><strong>Version 2.1.</strong> Die aktuelle Spur liegt im Arbeitsspeicher. Beim Beenden der Wache auf iPhone oder iPad wird die Wanderung auch ohne Pro gespeichert, wenn mindestens zwei verwertbare Punkte und 50 m Bewegung erfasst wurden. Das Archiv enthält Koordinaten, Zeitstempel, verfügbare Höhenwerte, Strecke, Höhengewinn und Bewegungszeit. Die Watch-App der Version 2.1 hat kein Archiv abgeschlossener Wanderungen.</li>
+    <li><strong>Geplante Version 2.2.</strong> Unter iOS und watchOS speichert die App die aktuelle Spur und den Fortschritt auf dem Rückweg regelmäßig in einer lokalen Wiederherstellungsdatei. Beim erneuten Öffnen lässt sich ein bis zu 12 Stunden alter Stand fortsetzen. Ältere Stände werden nach der Verarbeitung gelöscht. Auf iPhone und iPad wird eine Wanderung zuvor archiviert, wenn sie die Voraussetzungen erfüllt. Das Beenden der Wache entfernt die Wiederherstellungsdatei. Bei gespeicherten Markierungen bleiben Koordinaten, Typ, optionale Bezeichnung, Erstellungszeit, Genauigkeit und verfügbare Höhe auf dem Gerät.</li>
+    <li>Die App speichert Einstellungen und einen kurzen Status lokal. Die Zusammenfassung für die Komplikation enthält Zeiten, Entfernung und Status ohne Routenkoordinaten. Im geplanten Update 2.2 kann eine aktivierte Live-Aktivität Richtung, Entfernung und Warnungen auf dem Sperrbildschirm oder in der Dynamic Island anzeigen.</li>
   </ul>
-  <h3>Netzwerknutzung: keine, außer Sie schalten die Vorhersage ein</h3>
-  <p>Trailhome hat keinen eigenen HTTP-Client, keine Sockets, keinen
-  Kartenkachel-Download, keine iCloud-Synchronisierung, keine Analyse und kein
-  SDK von Dritten. Peilung, Entfernung, Tageslicht und die Sturmwarnung per
-  Barometer werden auf der Uhr berechnet.</p>
-  <p><strong>Vorhersage (optional, ab Version 1.6).</strong> Sie ist
-  <strong>aus</strong>, bis Sie sie auf der Himmel-Seite oder in den
-  Einstellungen einschalten. Solange sie an ist und die App geöffnet ist, ruft
-  Trailhome beim Apple-Dienst WeatherKit die stündliche Vorhersage für Ihre
-  aktuelle Position ab — höchstens einmal pro Stunde und achtmal am Tag. Die
-  Anfrage geht von Ihrer Uhr an Apple und unterliegt der
-  <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von
-  Apple</a>; sie erreicht uns nie, und Apple teilt uns nicht mit, wer gefragt
-  hat. Ihre Spur wird nicht gesendet. Schalten Sie sie aus, erfolgt keine
-  Anfrage mehr.</p>
+  <h3>Apple-Dienste und Freigaben</h3>
+  <p>Die Kartenansicht einer gespeicherten Wanderung verwendet in Version 2.1 mit Pro Apple MapKit. Für den angezeigten Ausschnitt können Karteninhalte bei Apple angefordert werden. Die Route wird aus den gespeicherten Punkten gezeichnet. Beim GPX-Export erhalten die von Ihnen im Teilen-Menü gewählten Ziele Koordinaten, Zeitstempel und verfügbare Höhenwerte. Im geplanten Update 2.2 können Sie auch eine Tourkarte mit Spurskizze und Kennzahlen teilen oder Ihre aktuellen Koordinaten samt Apple-Karten-Link kopieren oder senden. Empfänger oder Zieldienst verwalten ihre Kopie selbst.</p>
+  <p>Die optionale Vorhersage ist standardmäßig ausgeschaltet. Wenn Sie sie aktivieren, fragt WeatherKit mit Ihrem Standort die Vorhersage bei Apple ab. Ausschalten verhindert neue Vorhersageanfragen. Für Karten- und Wetteranfragen gilt <a href="https://www.apple.com/legal/privacy/">Apples Datenschutzrichtlinie</a>. Der Entwickler betreibt weder eine Routensynchronisierung noch einen Analysedienst.</p>
 
   <h2 id="who-de">Wer ist verantwortlich</h2>
   <p><strong>Berke Kahraman</strong> — ein in der Türkei eingetragener
@@ -468,11 +331,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="basis-de">Rechtsgrundlage für alles, was geschieht</h2>
   <ul>
-    <li><strong>Alles, was Trailhome auf Ihrer Uhr behält</strong> — wir
-    verarbeiten es nicht, denn es erreicht uns nie. Es liegt auf Ihrem Gerät,
-    unter Ihrer Kontrolle, und ist fort, sobald Sie die App löschen. Für uns ist
-    keine Rechtsgrundlage anzugeben, weil bei uns keine Verarbeitung
-    stattfindet.</li>
+    <li><strong>Navigation auf dem Gerät.</strong> Die App verarbeitet Ihren Standort auf dem Gerät zur Aufzeichnung und Wegführung. Der Entwickler erhält diese Aufzeichnungen nicht über die App. Apple-Dienste, von Ihnen veranlasste Exporte und Supportanfragen werden gesondert erläutert.</li>
     <li><strong>Berechtigungen für Standort, Bewegung und Gesundheit</strong>
     — jede erteilen Sie in einem Systemdialog, und jede ist jederzeit in den
     Einstellungen widerrufbar; Einwilligung, Art. 6 Abs. 1 lit. a DSGVO, und —
@@ -486,10 +345,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse, die Menschen zu
     unterstützen, die die App gekauft haben). Nach KVKK Art. 5 Abs. 2 lit. c und
     lit. f.</li>
-    <li><strong>Ihr Kauf</strong> — der Kaufvertrag besteht zwischen Ihnen und
-    Apple. Apple ist Händler (merchant of record) und eigener Verantwortlicher;
-    wir erhalten von Apple weder Namen noch Anschrift, E-Mail-Adresse oder
-    Zahlungsdaten, sondern in App Store Connect nur anonyme Verkaufssummen.</li>
+    <li><strong>Ihr Kauf.</strong> Apple ist der eingetragene Händler und selbst verantwortlich für seine Verarbeitung. StoreKit prüft auf Ihrem Gerät die Kaufberechtigung. Der Entwickler erhält Verkaufsberichte von Apple, jedoch weder Ihren Namen noch Ihre Anschrift, E-Mail-Adresse oder Zahlungsdaten zu diesem Kauf.</li>
   </ul>
   <p>Es findet keine automatisierte Entscheidungsfindung und kein Profiling
   statt, im Sinne von Art. 22 DSGVO oder KVKK Art. 11 lit. g.</p>
@@ -514,12 +370,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   nach dem Kommuniqué über die Verfahren und Grundsätze der Antragstellung beim
   Verantwortlichen innerhalb von 30 Tagen beantwortet. Es entstehen Ihnen keine
   Kosten.</p>
-  <p><strong>In der Praxis brauchen Sie uns für das meiste davon nicht.</strong>
-  Die Daten, mit denen Trailhome arbeitet, liegen auf Ihrer Uhr. Löschen Sie sie in
-  der App, widerrufen Sie eine Berechtigung in den Einstellungen, oder löschen
-  Sie die App — und sie sind fort. Wir könnten sie selbst auf Ihre Bitte hin
-  weder abrufen noch wiederherstellen oder herausgeben, weil wir nie eine Kopie
-  hatten.</p>
+  <p><strong>Verwaltung auf Ihrem Gerät.</strong> Ein Widerruf der Standortfreigabe stoppt neue Standortzugriffe. Bereits gespeicherte Wanderungen und Markierungen bleiben erhalten. In Version 2.1 lassen sich einzelne Wanderungen nicht löschen. Um das lokale Archiv zu entfernen, löschen Sie die App samt Daten auf dem Aufzeichnungsgerät. Das Auslagern der App behält deren Dokumente. Im geplanten Update 2.2 lassen sich einzelne Markierungen entfernen. Verwalten Sie Sicherungen separat; exportierte Dateien und Kopien bei Empfängern müssen gesondert gelöscht werden.</p>
 
   <h2 id="complain-de">Beschwerde über uns</h2>
   <p>Sagen Sie es möglichst zuerst uns — das geht meistens schneller. Sie müssen
@@ -540,24 +391,19 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-de">Wie lange etwas aufbewahrt wird</h2>
   <ul>
-    <li><strong>Auf Ihrer Uhr:</strong> so lange, wie Sie es dort behalten.
-    Trailhome lässt Ihre Inhalte nicht verfallen und löscht sie nicht von selbst;
-    beim Löschen der App verschwindet ihr Container mit allem darin.</li>
+    <li><strong>Lokale Aufbewahrung.</strong> Das Archiv enthält die jüngsten 200 Wanderungen, die die Voraussetzungen erfüllen. Ist es voll, ersetzt eine neue Wanderung die älteste. Im geplanten Update 2.2 ersetzt eine neue Automarkierung die vorige. Das Entfernen der Wiederherstellungsdatei löscht keine archivierte Wanderung.</li>
     <li><strong>Support-E-Mail:</strong> nur so lange, wie wir sie zur
     Bearbeitung Ihrer Nachricht brauchen, und spätestens nach
     <strong>12 Monaten</strong> gelöscht — es sei denn, ein Gesetz verpflichtet
     uns, einen bestimmten Beleg länger aufzubewahren (etwa das türkische Steuer-
     und Handelsbuchführungsrecht, wenn Ihre Nachricht einen Kauf betrifft).</li>
-    <li><strong>Alles andere:</strong> nichts, weil es nichts gibt. Wir
-    betreiben keine Datenbank, führen keine Sicherung Ihrer Inhalte und
-    schreiben keine Protokolldatei, in der Ihre Daten vorkommen.</li>
+    <li><strong>Sicherungen.</strong> Der Entwickler speichert keine Sicherungskopien. Systemsicherungen, einschließlich einer aktivierten iCloud-Sicherung, können App-Daten enthalten. Diese verwalten Sie in den Sicherungseinstellungen Ihres Geräts oder Computers. Das Löschen der App-Daten auf einem Gerät entfernt keine bestehenden Sicherungen oder geteilten Kopien.</li>
   </ul>
 
   <h2 id="transfer-de">Übermittlungen in Drittländer</h2>
   <ul>
-    <li>Wir übermitteln Ihre Daten nirgendwohin, weil wir sie nicht
-    erhalten.</li>
-    <li><strong>Die einzige Ausnahme ist E-Mail.</strong> Wenn Sie uns
+    <li>Der Entwickler betreibt keinen Dienst zur Übermittlung Ihrer aufgezeichneten Wanderungen. Apples Karten-, Wetter- und Kaufdienste können eigene Anfragen verarbeiten. Beim Teilen gehen die ausgewählten Inhalte an den von Ihnen bestimmten Empfänger.</li>
+    <li><strong>Support-E-Mail.</strong> Wenn Sie uns
     schreiben, erreicht Ihre Nachricht uns in der <strong>Türkei</strong> —
     außerhalb des EWR und des Vereinigten Königreichs, und für die Türkei gibt
     es keinen EU-Angemessenheitsbeschluss. Diese Übermittlung findet statt, weil
@@ -567,10 +413,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   </ul>
 
   <h2 id="children-de">Kinder</h2>
-  <p>Trailhome ist mit 4+ eingestuft und richtet sich nicht besonders an Kinder. Die
-  App erfasst von niemandem etwas, Kinder eingeschlossen, sodass kein
-  Mechanismus für eine elterliche Einwilligung nötig ist oder angeboten
-  wird.</p>
+  <p>Trailhome ist ab 4 Jahren eingestuft und richtet sich nicht speziell an Kinder. Die beschriebenen Standortfreigaben, die lokale Speicherung und optionale Freigaben gelten unabhängig vom Alter.</p>
 
   <h2 id="changes-de">Änderungen dieser Erklärung</h2>
   <p>Ändert sich diese Datenschutzerklärung, wird die neue Fassung
@@ -582,54 +425,29 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
     <h2 id="ja">日本語</h2>
   <div class="sum">
-  <p><strong>Trailhomeは個人情報を一切収集しません。ひとつもです。帰り道を示せるように軌跡（パンくず）を記録しますが、それは時計のメモリの中であって、サーバー上でも、ディスク上ですらありません。軌跡が時計の外に出ることはありません。バージョン1.6からは任意のスイッチがひとつだけあります — 予報です。オンにした場合に限り、現在地の予報をAppleの天気に問い合わせます。</strong></p>
+  <p><strong>TrailhomeはGPSで取得した地点を端末内に記録します。開発者はルートを収集するサーバーを運営していません。バージョン2.1のiPhone・iPadでは、条件を満たした歩行記録が終了時に保存されます。2.2についての記述は、予定しているアップデートの内容です。</strong></p>
   </div>
 
   <h3>Trailhomeが求める許可</h3>
   <ul>
-    <li><strong>正確な位置情報</strong>
-    （<code>NSLocationWhenInUseUsageDescription</code>）と、<em>見守りセッションの実行中</em>の
-    バックグラウンドでの位置情報の更新。ここで「正確」は贅沢ではありません。アプリは
-    約10 mごとにパンくずを記録し、それをたどって帰り道を示すため、粗い測位では別の尾根を
-    指してしまいます。バックグラウンドでの受け取りはセッションが有効な間だけオンになります。
-    手首を下ろしている間も軌跡が伸び続けなければならないからです。</li>
-    <li><strong>モーションとフィットネス</strong>
-    （<code>NSMotionUsageDescription</code>）。時計の<strong>気圧計</strong>を最大でも5分に
-    1回読み取り、気圧の急降下をお知らせするためです。気圧の測定値は時計の中で判定され、
-    セッションを超えて保存されることはありません。</li>
+    <li>正確な位置情報（<code>NSLocationWhenInUseUsageDescription</code>）は現在地の表示と案内に使います。見守り中は移動に応じて地点を記録し、バックグラウンドで位置情報を更新します。記録した軌跡をたどるにはGPSの受信が必要です。モバイル通信は不要です。</li>
+    <li>モーションとフィットネス（<code>NSMotionUsageDescription</code>）の許可により、対応端末の気圧計を利用します。気圧の傾向は端末上で判定し、測定値を取り込む頻度は最大で5分に1回です。</li>
     <li><strong>ヘルスケア（HealthKit）</strong> — 下記のとおり、たったひとつの限定的な
     理由のためです。</li>
     <li><strong>通知</strong>。荒天と明るさの警告のためです。端末内で予約され、
     プッシュサーバーは存在しません。</li>
   </ul>
   <h3>HealthKit：書き込みのみ、しかもワークアウトセッションだけ</h3>
-  <p>watchOSは、ワークアウトセッションが動いていない限り、手首を下ろした数秒後にアプリを
-  一時停止します。それは、このアプリが存在する理由そのものの場面で、軌跡の記録を黙って
-  止めてしまうということです。そのためTrailhomeは<strong>ハイキングのワークアウトセッション</strong>を
-  開始します。<em>ワークアウトの種類</em>を書き込む許可だけを求め、<strong>それ以外は
-  何も求めません</strong>。また<strong>読み取りの許可はまったく求めません</strong>。心拍数も、
-  歩数も、消費エネルギーも、その他の健康データも読み取りません — コードは空の読み取り集合を
-  渡します。<code>NSHealthUpdateUsageDescription</code>の文言は、HealthKitがこのキーの存在を
-  必須としているためだけに存在します。</p>
+  <p>HealthKitを使うのはApple Watchのみです。手首を下ろした状態でも記録を続けるため、屋外ハイキングのワークアウトセッションを開始します。書き込み許可を求める対象はワークアウトの種類のみです。読み取り許可は要求せず、心拍数、歩数、消費エネルギーも読みません。iPhone・iPadのバックグラウンド記録は位置情報サービスを使います。 Watchの許可説明には<code>NSHealthUpdateUsageDescription</code>を使用します。</p>
   <h3>何が、どこに保存されるか</h3>
   <ul>
-    <li><strong>軌跡（パンくず）はメモリ上にのみ保持されます。</strong>ディスクには
-    書き込まれず、バックアップも書き出しもされません。セッションを終えれば、一緒に消えます。</li>
-    <li><em>保存される</em>のは、コンプリケーションと共有するApp Group内の小さな状態の
-    要約だけです。見守りが有効かどうか、明るさの余裕の状態、「引き返す時刻」、今日の日没時刻、
-    気圧トレンドの区分、残りの距離、そしてタイムスタンプ。<strong>座標は含まれません。</strong></li>
-    <li>設定：単位、追加の余裕（分）、荒天と明るさの警告のオンオフ。</li>
+    <li><strong>バージョン2.1。</strong>記録中の軌跡はメモリに保持します。iPhone・iPadでは、見守りの終了時に、有効な地点が2点以上あり、移動距離が50 m以上の歩行記録を保存します。Proへの加入は不要です。履歴には座標、時刻、取得できた標高、距離、累積上昇量、移動時間が含まれます。2.1のWatchアプリには終了した歩行記録の履歴はありません。</li>
+    <li><strong>予定しているバージョン2.2。</strong>iOSとwatchOSでは、記録中の軌跡と帰路の進み具合を端末の復元用ファイルに定期保存します。アプリを開き直すと、保存から12時間以内の記録は再開できます。それより古いファイルは処理後に削除します。iPhone・iPadでは、条件を満たす歩行記録を先に履歴へ保存します。見守りを終了すると復元用ファイルは削除します。ピンの座標、種類、任意の名前、作成時刻、位置精度、取得できた標高も端末に保存します。</li>
+    <li>設定と簡単な状態の要約を端末に保存します。コンプリケーションには時刻、距離、状態を渡し、ルートの座標は含めません。予定している2.2では、ライブアクティビティを有効にすると、ロック画面やDynamic Islandに方向、距離、警告を表示できます。</li>
   </ul>
-  <h3>ネットワークの利用：予報をオンにしない限り一切なし</h3>
-  <p>Trailhomeには独自のHTTPクライアントも、ソケットも、地図タイルのダウンロードも、
-  iCloud同期も、解析も、第三者のSDKもありません。方位、距離、明るさ、気圧計による荒天監視は
-  時計の中で計算されます。</p>
-  <p><strong>予報（任意、バージョン1.6以降）。</strong>空のページまたは設定でオンにするまで
-  <strong>オフ</strong>です。オンでアプリを開いている間、Trailhomeは現在地の1時間ごとの予報を
-  AppleのWeatherKitサービスに問い合わせます（1時間に1回、1日8回まで）。この通信は時計から
-  Appleへ直接送られ、<a href="https://www.apple.com/legal/privacy/">Appleのプライバシー
-  ポリシー</a>に従います。私たちには届かず、誰が問い合わせたかをAppleが私たちに伝えることも
-  ありません。軌跡は送信されません。オフにすれば、以後の問い合わせは行われません。</p>
+  <h3>Appleのサービスと共有</h3>
+  <p>2.1のProで保存した歩行記録を地図で開くと、AppleのMapKitを使用します。表示範囲の地図を読み込むためAppleにリクエストが送られることがあります。経路の線は保存した地点をもとに描画します。GPXを書き出すと、座標、時刻、取得できた標高が、システムの共有画面で選んだ保存先や送信先に渡ります。予定している2.2では軌跡の図と統計をまとめた山行カードを共有でき、現在地の座標をAppleマップのリンクとともにコピーまたは共有できます。共有後の複製は受信者または共有先のサービスが管理します。</p>
+  <p>任意の天気予報は初期状態ではオフです。有効にすると、WeatherKitが予報に必要な現在地をAppleに送信します。オフにすると新たな予報のリクエストは行いません。地図と天気のリクエストには<a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>が適用されます。開発者はルートの同期サーバーや分析サービスを運営していません。</p>
 
   <h2 id="who-ja">個人情報取扱事業者（管理者）</h2>
   <p>Trailhomeを開発・提供しているのは<strong>Berke Kahraman</strong>（トルコで登録された
@@ -647,10 +465,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p>個人情報保護法第17条・第21条に基づき、取得する情報とその<strong>利用目的</strong>は
   次のとおりです。目的外の利用は行いません。</p>
   <ul>
-    <li><strong>Trailhomeがお使いの時計に保持するもの</strong> — 当方はこれを取り扱って
-    いません。当方に届かないからです。それはお客様の端末の中に、お客様の管理のもとにあり、
-    アプリを削除すれば消えます。当方の側に取扱いがないため、当方について述べるべき法的根拠も
-    ありません。</li>
+    <li><strong>端末上のナビゲーション。</strong>アプリは歩行記録と案内のため端末上で現在地を処理します。開発者はアプリからその記録を受け取りません。Appleのサービス、ご自身で選んだ書き出し、サポートへのメールについては別途説明します。</li>
     <li><strong>位置情報・モーション・ヘルスケアの許可</strong> — いずれもシステムの
     ダイアログでお客様が与えるもので、いずれも「設定」からいつでも取り消せます。これは
     同意（GDPR第6条1項(a)）であり、ワークアウトセッションが健康データに触れる以上、
@@ -664,15 +479,11 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     法的根拠：GDPR第6条1項(b)（お客様の求めに応じた措置）および第6条1項(f)（アプリを
     購入された方を支援するという正当な利益）。KVKKでは第5条2項(c)および(f)。個人情報保護法
     では、この利用目的の範囲でのみ取り扱います。</li>
-    <li><strong>お客様の購入</strong> — 販売の契約はお客様とAppleとの間のものです。Apple
-    が販売者（merchant of record）であり、Apple自身が管理者です。当方は氏名・住所・
-    メールアドレス・支払情報のいずれも受け取らず、App Store Connectで匿名の販売合計を
-    見るだけです。</li>
+    <li><strong>購入について。</strong>Appleが販売者であり、自らの処理について管理者となります。端末上のStoreKitが購入による利用資格を確認します。開発者はAppleから売上レポートを受け取りますが、購入者の氏名、住所、メールアドレス、支払情報は受け取りません。</li>
   </ul>
   <p>GDPR第22条・KVKK第11条(g)にいう自動化された意思決定も、いかなるプロファイリングも
   行いません。</p>
-  <p><strong>第三者提供</strong>（個人情報保護法第27条）は行いません。個人データを第三者に
-  提供したり、共同利用したり、取扱いを外部に委託したりしていません。</p>
+  <p><strong>第三者提供</strong>（個人情報保護法第27条）。開発者は端末に記録した軌跡を取得して第三者に提供することはなく、共同利用や外部への取扱いの委託もしていません。地図や天気で端末からAppleに送るリクエスト、ご自身の共有操作による送信については上記をご覧ください。</p>
 
   <h2 id="rights-ja">お客様の権利</h2>
   <p>GDPR（第15条〜第22条）およびKVKK（第11条）に基づき、当方が保有するお客様の個人
@@ -690,10 +501,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>宛てに、ご希望の
   内容をお書きください。ご本人であることを確認できる範囲で、遅滞なく、原則として
   <strong>30日以内</strong>に対応します（GDPRでは1か月以内）。手数料はいただきません。</p>
-  <p><strong>ただし、実際にはそのほとんどに当方は必要ありません。</strong>Trailhomeが扱う
-  データはお使いの時計の中にあります。アプリの中で削除する、「設定」で許可を取り消す、
-  あるいはアプリを削除する — それで消えます。お求めいただいても、当方はそれを取り出すことも、
-  復元することも、お渡しすることもできません。複製を一度も持ったことがないからです。</p>
+  <p><strong>端末上の記録の管理。</strong>位置情報の許可を取り消すと以後の位置情報へのアクセスは止まりますが、保存済みの歩行記録やピンは残ります。2.1には歩行記録を個別に削除する機能はありません。端末内の履歴を削除するには、記録した端末からアプリとそのデータを削除してください。「Appを取り除く」の操作では書類は残ります。予定している2.2ではピンを個別に削除できます。バックアップは別途管理し、書き出したファイルは保存先で削除してください。受信者が持つ複製の削除は受信者に依頼してください。</p>
 
   <h2 id="complain-ja">苦情の申し立て</h2>
   <p>できればまず当方にお知らせください。たいていはそれが一番早い方法です。ただしその義務は
@@ -713,22 +521,18 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-ja">保有期間</h2>
   <ul>
-    <li><strong>お使いの時計の中：</strong>お客様がそこに置いておく限りです。Trailhomeは
-    お客様の内容を期限切れにしたり自動的に削除したりしません。アプリを削除すると、その
-    コンテナと中身がすべて消えます。</li>
+    <li><strong>端末内の保存期間。</strong>条件を満たす歩行記録のうち直近200件を保持し、上限を超えると最も古い記録が新しい記録に置き換わります。予定している2.2では、新しい駐車位置のピンが前のピンを置き換えます。復元用ファイルを削除しても履歴に保存した歩行記録は消えません。</li>
     <li><strong>サポートのメール：</strong>お客様のご連絡に対応するために必要な期間だけ
     保管し、遅くとも<strong>12か月</strong>以内に削除します。ただし、特定の記録をより長く
     保存することを法令が求める場合を除きます（たとえば、ご連絡が購入に関するものである
     場合のトルコの税務・商業帳簿の規定）。</li>
-    <li><strong>それ以外のすべて：</strong>ありません。何もないからです。データベースを
-    運用しておらず、お客様の内容のバックアップも取らず、お客様のデータが含まれるログ
-    ファイルも書いていません。</li>
+    <li><strong>バックアップ。</strong>開発者はバックアップを保有しません。iCloudバックアップを有効にしている場合を含め、端末のシステムバックアップにアプリのデータが含まれることがあります。端末やコンピュータのバックアップ設定で管理できます。端末からアプリのデータを消去しても、既存のバックアップや共有済みの複製は削除されません。</li>
   </ul>
 
   <h2 id="transfer-ja">外国にある第三者への提供</h2>
   <ul>
-    <li>当方はお客様のデータをどこにも移転していません。そもそも受け取っていないからです。</li>
-    <li><strong>唯一の例外はメールです。</strong>当方にお書きになると、そのメッセージは
+    <li>開発者は、記録されたルートを送信するサービスを運営していません。Appleの地図、天気、購入サービスはそれぞれのリクエストを処理することがあります。共有操作をした場合、選択した内容がご自身で指定した宛先に送られます。</li>
+    <li><strong>サポートへのメール。</strong>当方にお書きになると、そのメッセージは
     <strong>トルコ</strong>にいる当方に届きます。トルコはEEAと英国の外にあり、EUの十分性
     認定もありません。この移転は、お客様が当方に連絡することを選ばれたために生じるもので、
     返信のために必要です（GDPR第49条1項(b)）。ほかの目的には使わず、誰にも渡しません。
@@ -739,9 +543,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   </ul>
 
   <h2 id="children-ja">お子様について</h2>
-  <p>Trailhomeの年齢制限は4+で、特にお子様に向けたものではありません。お子様を含め、
-  誰からも何も収集しないため、保護者の同意を得る仕組みは必要でも提供されるものでも
-  ありません。</p>
+  <p>Trailhomeは4歳以上向けで、特に子どもを対象としたものではありません。前述の位置情報の許可、端末内の保存、任意の共有は年齢にかかわらず同じです。</p>
 
   <h2 id="changes-ja">本ポリシーの変更</h2>
   <p>本ポリシーを変更する場合は、効力が生じる<em>前</em>に新しい版をこのアドレスで公開し、
