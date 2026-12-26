@@ -6,7 +6,7 @@
     <title>Daylume — Privacy Policy</title>
     <meta
       name="description"
-      content="Daylume plans golden and blue hour on Apple Watch. Free light times and reminders, with optional Pro compass and Moon planning. Privacy policy."
+      content="How Daylume handles location, sky forecasts, the camera, saved places, Sky Log, sharing and notifications on iPhone, iPad and Apple Watch."
     />
     <link
       rel="canonical"
@@ -22,13 +22,13 @@
     />
     <meta
       property="og:description"
-      content="Daylume plans golden and blue hour on Apple Watch. Free light times and reminders, with optional Pro compass and Moon planning. Privacy policy."
+      content="How Daylume handles location, sky forecasts, the camera, saved places, Sky Log, sharing and notifications on iPhone, iPad and Apple Watch."
     />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Daylume — Privacy Policy" />
     <meta
       name="twitter:description"
-      content="Daylume plans golden and blue hour on Apple Watch. Free light times and reminders, with optional Pro compass and Moon planning. Privacy policy."
+      content="How Daylume handles location, sky forecasts, the camera, saved places, Sky Log, sharing and notifications on iPhone, iPad and Apple Watch."
     />
     <style>
       body {
@@ -118,83 +118,129 @@
   <body>
     <div class="wrap">
       <p class="back"><a href="index.html">← Daylume</a></p>
-      <h1>Privacy Policy / Gizlilik Politikası</h1>
+      <nav class="lang" aria-label="Languages">
+        <a href="#en">English</a> · <a href="#tr">Türkçe</a> ·
+        <a href="#de">Deutsch</a> · <a href="#ja">日本語</a>
+      </nav>
+      <h1 id="en">Daylume Privacy Policy</h1>
       <p class="lang">
-        <em
-          >Last updated / Son güncelleme: September 25, 2026 · 25 Eylül 2026</em
-        ><br />
-        English below, Türkçesi aşağıda, Deutsch weiter unten,
-        日本語は最後にあります。 All four versions say the same thing; if they
-        ever differ, the English text is the reference. / Dört sürüm aynı şeyi
-        söyler; bir farklılık olursa İngilizce metin esas alınır. / Alle vier
-        Fassungen sagen dasselbe; sollten sie je voneinander abweichen, ist der
-        englische Text maßgeblich. /
-        4つの版は同じ内容です。相違が生じた場合は英語版を基準とします。
+        Last updated <time datetime="2026-12-26">December 26, 2026</time>
       </p>
-
-      <h2 id="en" style="border-top: none; padding-top: 0">English</h2>
       <div class="sum">
         <p>
-          No Daylume account or tracking server. Sun and Moon calculations run
-          on your watch. Sky forecasts send coordinates to Apple Weather and
-          require the network. Apple purchases, optional place-name lookup and
-          sharing may also use the network.
+          This policy covers Daylume on iPhone, iPad and Apple Watch. You can
+          use Daylume without an account. Daylume has no developer-operated app
+          servers, advertising or tracking. Sun and Moon times are calculated on
+          your device. Sky forecasts use Apple Weather, and your saved places
+          and Sky Log are stored on the device.
         </p>
       </div>
-      <h3>On your watch</h3>
+
+      <h2 id="location-en">Location and Apple services</h2>
       <p>
-        Daylume stores your last coordinate and its time, an optional place
-        name, alert preferences and app settings in the app’s local container,
-        shared with its complications. Version 1.5 also stores your chosen photo
-        goal. The developer does not receive your location or photo plans and
-        operates no tracking or account server.
-      </p>
-      <h3>Location and optional place names</h3>
-      <p>
-        Location permission is used to calculate Sun and Moon events. The
-        place-name lookup is off by default. If you enable it in Settings, your
-        coordinate is sent to Apple’s geocoding service. Turning it off clears
-        the cached name. Without a connection, the app can calculate using its
-        saved location.
-      </p>
-      <h3>Sky forecasts with Apple Weather</h3>
-      <p>
-        When the app has a current or saved location, it automatically requests
-        hourly forecasts of cloud cover and the chance of rain from Apple
-        Weather using WeatherKit. The request includes those coordinates and the
-        forecast time range. Forecast results are held in app memory; a daily
-        request counter is stored locally to limit requests. These requests go
-        to Apple, not to a server operated by the developer.
+        If you allow location access, Daylume uses your device location to
+        calculate Sun and Moon times for where you are. You can also select a
+        saved place. Daylume stores the last location and its time, any
+        available place name, and your preferences on the device. Daylume
+        widgets and Apple Watch complications can read the local data they need.
+        Sun and Moon times can be calculated offline for a stored location.
       </p>
       <p>
-        There is no separate forecast switch; turning off place-name lookup only
-        disables geocoding. Forecast requests can still use the saved location.
-        Without internet, Sun and Moon calculations can use the saved location.
+        Daylume sends the coordinates of the current or selected place and a
+        forecast time range to Apple Weather through WeatherKit. It uses the
+        forecast to estimate sky conditions and update alerts and countdowns.
+        Light Corridor can request forecasts for nearby points in the direction
+        of the Sun. The app keeps recent forecast data and request limits
+        locally. The developer does not receive the coordinates or forecast
+        requests.
       </p>
-      <h3>Apple services and purchases</h3>
       <p>
-        Sun and Moon calculations do not require a server. StoreKit may contact
-        Apple to load subscription products, process purchases, restore
-        purchases and check entitlement. Apple handles purchase information
-        under its own privacy terms. The app receives the transaction
-        information needed to unlock Pro; we do not operate a payment or
-        purchase-validation server.
+        When you search for a place on iPhone or iPad, the text you enter is
+        sent to Apple Maps to find matching places. The separate
+        <em>Look up place name</em> setting is off by default. If you enable it,
+        Daylume sends a coordinate to Apple’s geocoding service to show a place
+        name. Turning that setting off clears the name cached by that lookup. It
+        does not turn off Apple Weather requests, which may still use a stored
+        location. Apple handles requests to its services under its
+        <a href="https://www.apple.com/legal/privacy/">privacy policy</a>.
       </p>
-      <h3>Sharing</h3>
+
+      <h2 id="saved-places-en">Saved places and Sky Log</h2>
       <p>
-        Sharing is optional. You first see the complete message: photo goal,
-        light phase, date and time interval, watch time zone and an App Store
-        link. Coordinates and place names are excluded. If you continue, watchOS
-        and the app or recipient you choose handle that text under their own
-        terms. Nothing is sent merely by viewing the preview.
+        On iPhone and iPad, your saved places, saved skyline measurements, and
+        Sky Log observations and forecast history are stored on the device.
+        Daylume uses them to show what happened at a place and compare it with
+        earlier estimates. Daylume does not upload your saved-place list,
+        skyline measurements or Sky Log. Coordinates for a selected place are
+        sent to Apple Weather when a forecast is requested.
       </p>
+      <p>
+        You can remove saved places or skyline spots and clear the Sky Log in
+        Daylume. You can manage access to location, camera and notifications
+        from your device’s Settings.
+      </p>
+
+      <h2 id="camera-en">Camera</h2>
+      <p>
+        On supported iPhone and iPad devices, Sky Frame and the skyline tool use
+        the camera with your permission to align the Sun’s path or measure the
+        visible skyline. The live camera image is processed on the device. A
+        frame you choose to hold in Sky Frame stays in memory while you use the
+        view and is discarded when you leave it. Daylume does not save camera
+        frames to Photos or disk and does not upload them. If you save a skyline
+        spot, Daylume stores the location and measured angles locally.
+      </p>
+
+      <h2 id="alerts-en">Notifications and Live Activity</h2>
+      <p>
+        If you allow notifications, Daylume schedules light-time reminders and
+        available GO alerts on the device. GO alerts use the place and settings
+        you chose and may use an updated forecast pulled from Apple Weather.
+        Daylume does not use a remote push service for these reminders or
+        alerts.
+      </p>
+      <p>
+        When you start a Live Activity on a supported device, Daylume uses
+        Apple’s ActivityKit to display and update the countdown locally. The
+        Lock Screen or Dynamic Island may display a place name, timing and
+        forecast details. You can end the countdown in Daylume or manage Live
+        Activities in Settings. Updates do not use a Daylume push server.
+      </p>
+
+      <h2 id="siri-en">Siri and Shortcuts</h2>
+      <p>
+        If you run a Daylume action through Siri or Shortcuts on iPhone or iPad,
+        the app can read the locally stored place and recent forecast to answer
+        questions about golden hour or sunset. Those actions calculate the times
+        locally and do not request a new forecast. Apple handles Siri and
+        Shortcuts interactions under its own privacy policy.
+      </p>
+
+      <h2 id="sharing-en">Sharing and Calendar</h2>
+      <p>
+        Sharing happens when you choose a destination after previewing the plan
+        or Sky Card. A Sky Card is rendered on the device. It can include the
+        light window, forecast estimate and App Store link. Precise GPS
+        coordinates are excluded. A place name appears on the card only if you
+        turn on <em>Include place name</em> for that share. The app or recipient
+        you select handles the shared content. If you choose to add a window to
+        Calendar, you review and save the event in Apple’s event editor.
+      </p>
+
+      <h2 id="purchases-en">Purchases</h2>
+      <p>
+        Apple processes purchases and subscriptions through the App Store.
+        StoreKit can contact Apple to load products, restore purchases or check
+        access to Pro. Daylume receives the transaction information needed to
+        unlock features. The developer does not receive your payment details.
+      </p>
+
       <h2 id="who-en">Who is responsible</h2>
       <p>
-        <strong>Berke Kahraman</strong> — an individual sole trader registered
-        in Türkiye (<em>şahıs firması</em>) — develops and publishes Daylume. He
-        is the <em>data controller</em> for the purposes of the EU/UK General
-        Data Protection Regulation and the <em>veri sorumlusu</em> under Turkish
-        Law No. 6698 on the Protection of Personal Data (KVKK).
+        <strong>Berke Kahraman</strong> develops and publishes Daylume as a sole
+        trader registered in Türkiye. He is the data controller for the purposes
+        of the EU and UK GDPR and Türkiye’s Law No. 6698 on the Protection of
+        Personal Data (KVKK).
       </p>
       <p class="addr">
         Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
@@ -202,922 +248,178 @@
           >brkekahraman@icloud.com</a
         >
       </p>
-      <p>
-        This is a one-person business, so there is no data protection officer
-        and no EU representative; privacy mail is read and answered by the
-        developer personally, usually within a few days.
-      </p>
 
-      <h2 id="basis-en">Legal basis for anything that happens</h2>
-      <ul>
-        <li>
-          <strong>Whatever Daylume keeps on your watch</strong> — we are not
-          processing it, because it never reaches us. It sits in your device,
-          under your control, and is gone when you delete the app. There is no
-          legal basis to state for us, because there is no processing by us.
-        </li>
-        <li>
-          <strong>Location permission</strong> — you grant it in the system
-          prompt and can revoke it at any time in Settings; that is consent,
-          GDPR Art. 6(1)(a) / KVKK Art. 5(1). The coordinate still never reaches
-          us.
-        </li>
-        <li>
-          <strong>The optional place-name lookup</strong> — off by default, so
-          it only ever happens because you switched it on. Consent again, and
-          the recipient is Apple, not us.
-        </li>
-        <li>
-          <strong>If you email us</strong> — we process your address and
-          whatever you write, in order to answer you. Legal basis: GDPR Art.
-          6(1)(b) (steps taken at your request) and Art. 6(1)(f) (our legitimate
-          interest in supporting the people who bought the app). Under KVKK,
-          Art. 5(2)(c) and 5(2)(f).
-        </li>
-        <li>
-          <strong>Your purchase</strong> — the sale is a contract between you
-          and Apple. Apple is the merchant of record and its own controller; we
-          receive no name, address, email or payment detail from it, only
-          anonymous sales totals in App Store Connect.
-        </li>
-      </ul>
+      <h2 id="basis-en">Permissions and support email</h2>
       <p>
-        There is no automated decision-making and no profiling of any kind, in
-        the sense of GDPR Art. 22 or KVKK Art. 11(g).
+        You can withdraw a permission in Settings and turn off optional
+        place-name lookup in Daylume. If you email us, we process your address
+        and the information you send to respond. The legal bases for handling
+        support email are GDPR Articles 6(1)(b) and 6(1)(f), and KVKK Articles
+        5(2)(c) and 5(2)(f), as applicable.
       </p>
 
       <h2 id="rights-en">Your rights</h2>
       <p>
-        Under the GDPR (Articles 15–22) and KVKK (Article 11) you have the right
-        to ask us for: <strong>access</strong> to any personal data we hold
-        about you; <strong>rectification</strong> of anything inaccurate;
-        <strong>erasure</strong>; <strong>restriction</strong> of processing;
-        <strong>portability</strong> of data you gave us, in a machine-readable
-        form; and to <strong>object</strong> to processing based on legitimate
-        interests. Where you gave consent — for example a permission prompt —
-        you can <strong>withdraw it at any time</strong>, without affecting
-        anything done before. KVKK Art. 11 additionally gives you the right to
-        learn whether your data is processed, to be told the purpose, to learn
-        the third parties it is transferred to, and to claim compensation for
-        damage caused by unlawful processing.
+        Under the GDPR (Articles 15–22) and KVKK (Article 11), you can contact
+        us to exercise applicable rights such as access, correction, deletion,
+        restriction, portability and objection. When processing is based on
+        consent, you can withdraw it without affecting earlier processing. Under
+        KVKK, you can also ask whether your data is processed, learn the purpose
+        and recipients, and claim compensation for unlawful processing.
       </p>
       <p>
-        <strong>How to exercise them:</strong> email
-        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a> and
-        say what you want. We reply within one month (GDPR Art. 12(3)); KVKK
-        applications are answered within 30 days under the Communiqué on the
-        Procedures and Principles of Application to the Data Controller. There
-        is no charge.
-      </p>
-      <p>
-        <strong>In practice, for most of it you do not need us.</strong> The
-        data Daylume works with lives on your watch. Delete it in the app,
-        revoke a permission in Settings, or delete the app — and it is gone. We
-        could not retrieve, restore or hand it over even if you asked us to,
-        because we never had a copy.
+        Email
+        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>
+        to make a request. We do not have a copy of the data Daylume stores on
+        your device.
       </p>
 
-      <h2 id="complain-en">Complaining about us</h2>
-      <p>
-        Tell us first if you can — it is usually faster. But you do not have to,
-        and you always have the right to complain to a supervisory authority:
-      </p>
+      <h2 id="complain-en">Complaints</h2>
+      <p>You may also contact your data protection authority.</p>
       <ul>
+        <li>Türkiye <a href="https://www.kvkk.gov.tr/">KVKK</a></li>
         <li>
-          <strong>Türkiye:</strong> Kişisel Verileri Koruma Kurumu / Kurulu —
-          <a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>
-        </li>
-        <li>
-          <strong>EU / EEA:</strong> the data protection authority of the
-          country where you live, work, or where you think the problem happened
-          — the list is at
+          EU or EEA
           <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en"
-            >edpb.europa.eu</a
+            >Find your national data protection authority</a
           >
         </li>
         <li>
-          <strong>United Kingdom:</strong> the Information Commissioner's Office
-          — <a href="https://ico.org.uk/">ico.org.uk</a>
+          United Kingdom
+          <a href="https://ico.org.uk/">Information Commissioner’s Office</a>
         </li>
       </ul>
 
-      <h2 id="retention-en">How long anything is kept</h2>
-      <ul>
-        <li>
-          <strong>On your watch:</strong> for as long as you keep it there.
-          Daylume does not expire or auto-delete your content; deleting the app
-          removes its container and everything in it.
-        </li>
-        <li>
-          <strong>Support email:</strong> kept only as long as we need it to
-          deal with your message, and deleted within 12 months at the latest —
-          unless a law requires us to keep a specific record longer (for example
-          Turkish tax and commercial bookkeeping rules, if your message relates
-          to a purchase).
-        </li>
-        <li>
-          <strong>Everything else:</strong> nothing, because there is nothing.
-          We run no database, keep no backup of your content, and write no log
-          file that contains your data.
-        </li>
-      </ul>
+      <h2 id="retention-en">Retention</h2>
+      <p>
+        Daylume keeps saved content locally so it remains available in the app.
+        You can remove individual saved places and clear the Sky Log in Daylume.
+        The developer keeps support email only as long as needed to handle the
+        request, up to 12 months unless a specific legal obligation requires
+        longer retention.
+      </p>
 
       <h2 id="transfer-en">International transfers</h2>
-      <ul>
-        <li>
-          We do not transfer your data anywhere, because we do not receive it.
-        </li>
-        <li>
-          <strong>Email is the one exception.</strong> If you write to us, your
-          message reaches us in <strong>Türkiye</strong> — outside the EEA and
-          the UK, and Türkiye has no EU adequacy decision. That transfer happens
-          because you chose to contact us and is necessary to answer you (GDPR
-          Art. 49(1)(b)). We use it for nothing else and pass it to nobody.
-        </li>
-        <li>
-          <strong>The optional place-name lookup</strong> sends a coordinate to
-          Apple's geocoding service, wherever Apple operates it. That
-          processing, and any transfer it involves, is governed by
-          <a href="https://www.apple.com/legal/privacy/"
-            >Apple's privacy policy</a
-          >
-          and Apple's own safeguards — we are not a party to it and receive
-          nothing.
-        </li>
-      </ul>
+      <p>
+        If you email us, we receive your message in Türkiye. Apple services such
+        as Weather, Maps, geocoding, Siri and the App Store may process requests
+        wherever Apple operates them under
+        <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a
+        >. When you share content, your selected recipient or service handles it
+        under its own terms.
+      </p>
 
       <h2 id="children-en">Children</h2>
       <p>
-        Daylume is rated 4+ and is not directed at children in particular. It
-        collects nothing from anyone, children included, so no parental consent
-        mechanism is needed or offered.
+        Daylume is intended for a general audience. It offers no developer-run
+        accounts or tracking for children or other users.
       </p>
 
       <h2 id="changes-en">Changes to this policy</h2>
-      <p>
-        If this policy changes, the new version is published at this address
-        <em>before</em> it takes effect, and the date at the top changes with
-        it. We do not change it retroactively.
-      </p>
+      <p>Updates to this policy will be published here with a new date.</p>
 
       <h2 id="contact-en">Contact</h2>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
+      <p>
+        Privacy questions can be sent to
+        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>.
       </p>
 
-      <h2 id="tr">Türkçe</h2>
-      <div class="sum">
+      <section lang="tr">
+        <h2 id="tr">Gizlilik özeti</h2>
         <p>
-          Daylume hesabı veya takip sunucusu yok. Güneş ve Ay hesapları saatte
-          yapılır. Gökyüzü tahminleri koordinatları Apple Weather’a gönderir ve
-          ağ bağlantısı gerektirir. Apple satın almaları, isteğe bağlı yer adı
-          araması ve paylaşım da ağ kullanabilir.
+          Daylume iPhone, iPad ve Apple Watch’ta hesap açmadan çalışır. Reklam
+          ve izleme yoktur. Güneş ve Ay saatleri cihazda hesaplanır. Kayıtlı
+          yerler, ufuk ölçümleri, son tahmin, gökyüzü günlüğü ve GO yanıtları
+          cihazda kalır. Widget’lar yerel kayıtlardan yararlanır. Uygulamadan
+          yerleri silebilir ve günlüğü temizleyebilirsiniz.
         </p>
-      </div>
-      <h3>Saatinde saklananlar</h3>
-      <p>
-        Daylume son koordinatını ve zamanını, isteğe bağlı yer adını, uyarı
-        tercihlerini ve uygulama ayarlarını komplikasyonlarla paylaşılan yerel
-        uygulama alanında saklar. 1.5 sürümü çekim hedefini de kaydeder.
-        Geliştirici konumunu veya çekim planlarını almaz; takip ya da hesap
-        sunucusu işletmez.
-      </p>
-      <h3>Konum ve isteğe bağlı yer adları</h3>
-      <p>
-        Konum izni Güneş ve Ay olaylarını hesaplamak için kullanılır. Yer adı
-        araması varsayılan olarak kapalıdır. Ayarlar’dan açarsan koordinatın
-        Apple’ın coğrafi kodlama servisine gönderilir. Kapatmak önbellekteki adı
-        siler. Bağlantı yokken uygulama kayıtlı konumla hesap yapabilir.
-      </p>
-      <h3>Apple Weather ile gökyüzü tahminleri</h3>
-      <p>
-        Uygulama güncel veya kayıtlı bir konuma sahipse WeatherKit üzerinden
-        Apple Weather’dan saatlik bulut örtüsü ve yağış olasılığı tahminlerini
-        otomatik olarak ister. İstek, bu koordinatları ve tahminin zaman
-        aralığını içerir. Tahmin sonuçları uygulama belleğinde tutulur;
-        istekleri sınırlamak için günlük bir istek sayacı yerel olarak saklanır.
-        Bu istekler geliştiricinin işlettiği bir sunucuya değil, Apple’a gider.
-      </p>
-      <p>
-        Tahminler için ayrı bir kapatma anahtarı yoktur; yer adı aramasını
-        kapatmak yalnızca coğrafi kodlamayı kapatır. Tahmin istekleri kayıtlı
-        konumu kullanmaya devam edebilir. İnternet yokken Güneş ve Ay hesapları
-        kayıtlı konumla yapılabilir.
-      </p>
-      <h3>Apple servisleri ve satın almalar</h3>
-      <p>
-        Güneş ve Ay hesapları sunucu gerektirmez. StoreKit abonelik ürünlerini
-        yüklemek, satın almayı işlemek, satın almaları geri yüklemek ve erişim
-        hakkını kontrol etmek için Apple’a bağlanabilir. Apple satın alma
-        bilgilerini kendi gizlilik koşullarıyla işler. Uygulama Pro erişimi için
-        gerekli işlem bilgisini alır; ödeme veya satın alma doğrulama sunucumuz
-        yoktur.
-      </p>
-      <h3>Paylaşım</h3>
-      <p>
-        Paylaşım isteğe bağlıdır. Önce metnin tamamını görürsün: çekim hedefi,
-        ışık evresi, tarih ve saat aralığı, saatin zaman dilimi ve App Store
-        bağlantısı. Koordinat ve yer adı eklenmez. Devam edersen metni watchOS
-        ve seçtiğin uygulama veya alıcı kendi koşullarıyla işler. Önizlemeyi
-        açmak hiçbir şey göndermez.
-      </p>
-      <h2 id="who-tr">Veri sorumlusu kim</h2>
-      <p>
-        Daylume uygulamasını <strong>Berke Kahraman</strong> — Türkiye'de
-        kayıtlı bir <em>şahıs firması</em> — geliştirir ve yayımlar. 6698 sayılı
-        Kişisel Verilerin Korunması Kanunu (KVKK) anlamında
-        <em>veri sorumlusu</em>, AB/BK Genel Veri Koruma Tüzüğü (GDPR) anlamında
-        <em>veri denetleyicisi</em> odur. Bu metin aynı zamanda KVKK m.10
-        kapsamındaki aydınlatma yükümlülüğünü yerine getirir.
-      </p>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
-      </p>
-      <p>
-        Tek kişilik bir işletme olduğu için veri koruma görevlisi ve AB
-        temsilcisi yoktur; gizlilik yazışmalarını geliştirici bizzat okur ve
-        genellikle birkaç gün içinde yanıtlar.
-      </p>
-
-      <h2 id="basis-tr">Hukuki dayanak</h2>
-      <ul>
-        <li>
-          <strong>Daylume'in saatinde tuttuğu her şey</strong> — bunu biz
-          <em>işlemiyoruz</em>, çünkü bize hiç ulaşmıyor. Veri senin cihazında,
-          senin denetiminde durur ve uygulamayı sildiğinde gider. Bizim
-          tarafımızda bir işleme olmadığı için belirtilecek bir hukuki sebep de
-          yoktur.
-        </li>
-        <li>
-          <strong>Konum izni</strong> — sistem isteminde sen verirsin ve
-          Ayarlar'dan istediğin an geri alırsın; bu rızadır (KVKK m.5/1, GDPR
-          m.6(1)(a)). Koordinat yine de bize hiç ulaşmaz.
-        </li>
-        <li>
-          <strong>İsteğe bağlı yer adı araması</strong> — varsayılanda
-          kapalıdır, yani yalnız sen açtığın için gerçekleşir. Yine rıza; alıcı
-          Apple'dır, biz değiliz.
-        </li>
-        <li>
-          <strong>Bize e-posta yazarsan</strong> — sana yanıt verebilmek için
-          adresini ve yazdıklarını işleriz. Dayanak: KVKK m.5/2-(c) (sözleşmenin
-          kurulması veya ifasıyla doğrudan ilgili olma) ve m.5/2-(f) (meşru
-          menfaat); GDPR karşılığı m.6(1)(b) ve m.6(1)(f).
-        </li>
-        <li>
-          <strong>Satın alman</strong> — satış sözleşmesi seninle Apple
-          arasındadır. Kayıtlı satıcı Apple'dır ve kendi veri sorumlusudur; bize
-          adın, adresin, e-postan ya da ödeme bilgin ulaşmaz — App Store
-          Connect'te yalnız kimliksiz satış toplamlarını görürüz.
-        </li>
-      </ul>
-      <p>
-        Hiçbir otomatik karar verme ve hiçbir profilleme yoktur (KVKK
-        m.11/1-(g), GDPR m.22).
-      </p>
-
-      <h2 id="rights-tr">İlgili kişi olarak haklarım</h2>
-      <p>
-        KVKK m.11 ve GDPR m.15–22 uyarınca şunları isteyebilirsin: kişisel
-        verinin <strong>işlenip işlenmediğini öğrenme</strong> ve işlenmişse
-        buna ilişkin <strong>bilgi talep etme</strong>; işlenme
-        <strong>amacını</strong> ve amacına uygun kullanılıp kullanılmadığını
-        öğrenme; yurt içinde veya yurt dışında verinin
-        <strong>aktarıldığı üçüncü kişileri</strong> bilme; eksik veya yanlış
-        işlenmişse <strong>düzeltilmesini</strong>; şartları oluşmuşsa
-        <strong>silinmesini veya yok edilmesini</strong>; işlemenin
-        <strong>kısıtlanmasını</strong>; verdiğin verilerin makine tarafından
-        okunabilir biçimde sana ya da başka bir sorumluya
-        <strong>taşınmasını</strong>; meşru menfaate dayalı işlemeye
-        <strong>itiraz etmeyi</strong>; ve kanuna aykırı işleme sebebiyle zarara
-        uğradıysan <strong>zararın giderilmesini</strong>. Rızaya dayanan bir
-        şey varsa — örneğin bir izin ekranı — rızanı
-        <strong>istediğin an geri alabilirsin</strong>; bu, öncesinde
-        yapılanları etkilemez.
-      </p>
-      <p>
-        <strong>Nasıl kullanılır:</strong>
-        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>
-        adresine ne istediğini yaz. Başvuruna, Veri Sorumlusuna Başvuru Usul ve
-        Esasları Hakkında Tebliğ uyarınca en geç <strong>30 gün</strong> içinde
-        (GDPR kapsamında en geç bir ay içinde) ücretsiz olarak yanıt veririz.
-      </p>
-      <p>
-        <strong>Aslında çoğu için bize ihtiyacın yok.</strong> Daylume'in
-        çalıştığı veri saatinin üzerindedir. Uygulama içinden sil, Ayarlar'dan
-        izni geri al ya da uygulamayı kaldır — gider. İstesen bile geri
-        getiremeyiz, veremeyiz; çünkü bir kopyası bizde hiç olmadı.
-      </p>
-
-      <h2 id="complain-tr">Şikâyet hakkı</h2>
-      <p>
-        Mümkünse önce bize yaz — genelde en hızlısı budur. Ama zorunlu değildir;
-        her zaman bir denetim makamına şikâyette bulunma hakkın vardır:
-      </p>
-      <ul>
-        <li>
-          <strong>Türkiye:</strong> Kişisel Verileri Koruma Kurumu / Kurulu —
-          <a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a> (KVKK m.14: önce
-          veri sorumlusuna başvurulur, yanıt yetersizse ya da 30 gün içinde
-          yanıt verilmezse Kurul'a şikâyet edilir)
-        </li>
-        <li>
-          <strong>AB / AEA:</strong> yaşadığın, çalıştığın ya da sorunun
-          yaşandığını düşündüğün ülkenin veri koruma otoritesi — liste:
-          <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en"
-            >edpb.europa.eu</a
-          >
-        </li>
-        <li>
-          <strong>Birleşik Krallık:</strong> Information Commissioner's Office —
-          <a href="https://ico.org.uk/">ico.org.uk</a>
-        </li>
-      </ul>
-
-      <h2 id="retention-tr">Saklama süreleri</h2>
-      <ul>
-        <li>
-          <strong>Saatinde:</strong> sen orada tuttuğun sürece. Daylume
-          içeriğini kendiliğinden silmez; uygulamayı kaldırdığında konteyneri ve
-          içindeki her şey birlikte silinir.
-        </li>
-        <li>
-          <strong>Destek e-postası:</strong> yalnız mesajını sonuçlandırmak için
-          gereken süre boyunca saklanır ve en geç <strong>12 ay</strong> içinde
-          silinir — bir kanun daha uzun saklamayı zorunlu kılmadıkça (örneğin
-          mesajın bir satın almayla ilgiliyse vergi ve ticari defter mevzuatı).
-        </li>
-        <li>
-          <strong>Geri kalan her şey:</strong> yok, çünkü hiçbir şey yok.
-          Veritabanı çalıştırmıyoruz, içeriğinin yedeğini tutmuyoruz ve içinde
-          verin geçen bir günlük dosyası yazmıyoruz.
-        </li>
-      </ul>
-
-      <h2 id="transfer-tr">Yurt dışına aktarım</h2>
-      <ul>
-        <li>Verini hiçbir yere aktarmıyoruz, çünkü bize hiç ulaşmıyor.</li>
-        <li>
-          <strong>Tek istisna e-postadır.</strong> Bize yazarsan mesajın
-          <strong>Türkiye'ye</strong> ulaşır; Türkiye AEA ve BK dışındadır ve AB
-          yeterlilik kararı yoktur. Bu aktarım, sen bizimle iletişim kurmayı
-          seçtiğin için gerçekleşir ve sana yanıt verebilmek için gereklidir
-          (GDPR m.49(1)(b); KVKK m.9 kapsamında açık rızana dayanan aktarım).
-          Başka hiçbir amaçla kullanılmaz, kimseye verilmez.
-        </li>
-        <li>
-          <strong>İsteğe bağlı yer adı araması</strong>, koordinatı Apple'ın
-          coğrafi kodlama servisine — Apple bunu nerede işletiyorsa oraya —
-          gönderir. Bu işleme ve içerdiği her aktarım
-          <a href="https://www.apple.com/legal/privacy/"
-            >Apple'ın gizlilik politikasına</a
-          >
-          ve Apple'ın kendi güvencelerine tabidir; biz tarafı değiliz ve hiçbir
-          şey almayız.
-        </li>
-      </ul>
-
-      <h2 id="children-tr">Çocuklar</h2>
-      <p>
-        Daylume 4+ yaş derecelidir ve özellikle çocuklara yönelik değildir.
-        Çocuklar dahil hiç kimseden veri toplamadığı için ebeveyn onayı
-        mekanizması ne gerekir ne de sunulur.
-      </p>
-
-      <h2 id="changes-tr">Politika değişirse</h2>
-      <p>
-        Bu politika değişirse yeni sürüm, yürürlüğe girmeden <em>önce</em> bu
-        adreste yayımlanır ve yukarıdaki tarih güncellenir. Geriye dönük
-        değişiklik yapılmaz.
-      </p>
-
-      <h2 id="contact-tr">İletişim</h2>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
-      </p>
-
-      <h2 id="de">Deutsch</h2>
-      <div class="sum">
         <p>
-          Kein Daylume-Konto und kein Trackingserver. Sonnen- und
-          Mondberechnungen erfolgen auf Ihrer Uhr. Wettervorhersagen senden
-          Koordinaten an Apple Weather und benötigen eine Netzwerkverbindung.
-          Apple-Käufe, optionale Ortsnamen und das Teilen können ebenfalls eine
-          Verbindung nutzen.
+          Tahmin için seçili konumun ve gerekirse ufuk yönündeki noktaların
+          koordinatları WeatherKit ile Apple’a iletilir. Yer aramaları Apple
+          Haritalar’a gider. İsteğe bağlı yer adı araması için Apple’a konum
+          gönderilir. Kamera izni verirseniz canlı görüntü ve duraklatılmış kare
+          cihazda işlenir. Kare fotoğraflara veya diske kaydedilmez. Ölçümü
+          kaydederseniz konum ve açılar saklanır.
         </p>
-      </div>
-      <h3>Auf Ihrer Uhr</h3>
-      <p>
-        Daylume speichert die letzte Koordinate mit Zeitpunkt, einen optionalen
-        Ortsnamen, Hinweiseinstellungen und App-Einstellungen lokal im mit den
-        Komplikationen geteilten App-Container. Version 1.5 speichert auch Ihr
-        Fotoziel. Der Entwickler erhält weder Ihren Standort noch Ihre Fotopläne
-        und betreibt keine Konto- oder Trackingserver.
-      </p>
-      <h3>Standort und optionale Ortsnamen</h3>
-      <p>
-        Der Standortzugriff dient der Berechnung von Sonnen- und
-        Mondereignissen. Die Ortsnamensuche ist standardmäßig aus. Wenn Sie sie
-        aktivieren, wird Ihre Koordinate an Apples Geocoding-Dienst gesendet.
-        Ausschalten löscht den gespeicherten Namen. Ohne Verbindung kann die App
-        mit dem gespeicherten Standort rechnen.
-      </p>
-      <h3>Wettervorhersagen mit Apple Weather</h3>
-      <p>
-        Wenn ein aktueller oder gespeicherter Standort vorliegt, ruft die App
-        automatisch über WeatherKit stündliche Vorhersagen zur Bewölkung und
-        Regenwahrscheinlichkeit von Apple Weather ab. Die Anfrage enthält diese
-        Koordinaten und den Vorhersagezeitraum. Vorhersageergebnisse bleiben im
-        Arbeitsspeicher der App; ein täglicher Anfragezähler wird lokal
-        gespeichert, um Anfragen zu begrenzen. Die Anfragen gehen an Apple,
-        nicht an einen vom Entwickler betriebenen Server.
-      </p>
-      <p>
-        Für Vorhersagen gibt es keinen eigenen Schalter; das Ausschalten der
-        Ortsnamensuche deaktiviert nur die Geokodierung. Vorhersageanfragen
-        können weiterhin den gespeicherten Standort verwenden. Ohne Internet
-        können Sonnen- und Mondberechnungen den gespeicherten Standort nutzen.
-      </p>
-      <h3>Apple-Dienste und Käufe</h3>
-      <p>
-        Sonnen- und Mondberechnungen benötigen keinen Server. StoreKit kann
-        Apple kontaktieren, um Aboprodukte zu laden, Käufe zu verarbeiten oder
-        wiederherzustellen und Berechtigungen zu prüfen. Apple verarbeitet
-        Kaufinformationen nach eigenen Datenschutzbedingungen. Die App erhält
-        die für Pro benötigten Transaktionsinformationen; wir betreiben keinen
-        Zahlungs- oder Kaufprüfungsserver.
-      </p>
-      <h3>Teilen</h3>
-      <p>
-        Teilen ist optional. Zuerst sehen Sie die vollständige Nachricht:
-        Fotoziel, Lichtphase, Datum und Zeitfenster, Zeitzone der Uhr und
-        App-Store-Link. Koordinaten und Ortsnamen werden ausgelassen. Danach
-        verarbeiten watchOS und die gewählte App oder der Empfänger den Text
-        nach ihren Bedingungen. Die Vorschau allein sendet nichts.
-      </p>
-      <h2 id="who-de">Wer ist verantwortlich</h2>
-      <p>
-        <strong>Berke Kahraman</strong> — ein in der Türkei eingetragener
-        Einzelunternehmer (<em>şahıs firması</em>) — entwickelt und
-        veröffentlicht Daylume. Er ist der <em>Verantwortliche</em> im Sinne der
-        Datenschutz-Grundverordnung der EU und des Vereinigten Königreichs
-        (DSGVO) und <em>veri sorumlusu</em> nach dem türkischen Gesetz Nr. 6698
-        zum Schutz personenbezogener Daten (KVKK).
-      </p>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
-      </p>
-      <p>
-        Dies ist ein Ein-Personen-Unternehmen; es gibt daher weder einen
-        Datenschutzbeauftragten noch einen Vertreter in der EU. Datenschutzpost
-        liest und beantwortet der Entwickler persönlich, in der Regel innerhalb
-        weniger Tage.
-      </p>
-
-      <h2 id="basis-de">Rechtsgrundlage für alles, was geschieht</h2>
-      <ul>
-        <li>
-          <strong>Alles, was Daylume auf Ihrer Uhr behält</strong> — wir
-          verarbeiten es nicht, denn es erreicht uns nie. Es liegt auf Ihrem
-          Gerät, unter Ihrer Kontrolle, und ist fort, sobald Sie die App
-          löschen. Für uns ist keine Rechtsgrundlage anzugeben, weil bei uns
-          keine Verarbeitung stattfindet.
-        </li>
-        <li>
-          <strong>Standortberechtigung</strong> — Sie erteilen sie im
-          Systemdialog und können sie jederzeit in den Einstellungen widerrufen;
-          das ist eine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO / KVKK Art. 5
-          Abs. 1. Die Koordinate erreicht uns trotzdem nie.
-        </li>
-        <li>
-          <strong>Die optionale Ortsnamen-Suche</strong> — ab Werk aus, sie
-          findet also nur statt, weil Sie sie eingeschaltet haben. Wieder eine
-          Einwilligung, und Empfänger ist Apple, nicht wir.
-        </li>
-        <li>
-          <strong>Wenn Sie uns schreiben</strong> — dann verarbeiten wir Ihre
-          Adresse und das, was Sie schreiben, um Ihnen zu antworten.
-          Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Maßnahmen auf Ihre
-          Anfrage hin) und Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes
-          Interesse, die Menschen zu unterstützen, die die App gekauft haben).
-          Nach KVKK Art. 5 Abs. 2 lit. c und lit. f.
-        </li>
-        <li>
-          <strong>Ihr Kauf</strong> — der Kaufvertrag besteht zwischen Ihnen und
-          Apple. Apple ist Händler (merchant of record) und eigener
-          Verantwortlicher; wir erhalten von Apple weder Namen noch Anschrift,
-          E-Mail-Adresse oder Zahlungsdaten, sondern in App Store Connect nur
-          anonyme Verkaufssummen.
-        </li>
-      </ul>
-      <p>
-        Es findet keine automatisierte Entscheidungsfindung und kein Profiling
-        statt, im Sinne von Art. 22 DSGVO oder KVKK Art. 11 lit. g.
-      </p>
-
-      <h2 id="rights-de">Ihre Rechte</h2>
-      <p>
-        Nach der DSGVO (Art. 15–22) und dem KVKK (Art. 11) haben Sie uns
-        gegenüber das Recht auf: <strong>Auskunft</strong> über die
-        personenbezogenen Daten, die wir über Sie verarbeiten;
-        <strong>Berichtigung</strong> unrichtiger Daten;
-        <strong>Löschung</strong>;
-        <strong>Einschränkung der Verarbeitung</strong>;
-        <strong>Datenübertragbarkeit</strong> der von Ihnen bereitgestellten
-        Daten in einem maschinenlesbaren Format; und auf
-        <strong>Widerspruch</strong> gegen eine Verarbeitung, die auf
-        berechtigten Interessen beruht. Soweit Sie eine Einwilligung erteilt
-        haben — etwa in einem Berechtigungsdialog —, können Sie diese
-        <strong>jederzeit widerrufen</strong>, ohne dass die Rechtmäßigkeit der
-        bis dahin erfolgten Verarbeitung berührt wird. KVKK Art. 11 gibt Ihnen
-        zusätzlich das Recht, zu erfahren, ob Ihre Daten verarbeitet werden, den
-        Zweck zu erfahren, die Dritten zu erfahren, an die sie übermittelt
-        werden, und Ersatz für Schäden aus einer rechtswidrigen Verarbeitung zu
-        verlangen.
-      </p>
-      <p>
-        <strong>So üben Sie sie aus:</strong> Schreiben Sie an
-        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a> und
-        sagen Sie, was Sie möchten. Wir antworten innerhalb eines Monats (Art.
-        12 Abs. 3 DSGVO); KVKK-Anträge werden nach dem Kommuniqué über die
-        Verfahren und Grundsätze der Antragstellung beim Verantwortlichen
-        innerhalb von 30 Tagen beantwortet. Es entstehen Ihnen keine Kosten.
-      </p>
-      <p>
-        <strong
-          >In der Praxis brauchen Sie uns für das meiste davon nicht.</strong
-        >
-        Die Daten, mit denen Daylume arbeitet, liegen auf Ihrer Uhr. Löschen Sie
-        sie in der App, widerrufen Sie eine Berechtigung in den Einstellungen,
-        oder löschen Sie die App — und sie sind fort. Wir könnten sie selbst auf
-        Ihre Bitte hin weder abrufen noch wiederherstellen oder herausgeben,
-        weil wir nie eine Kopie hatten.
-      </p>
-
-      <h2 id="complain-de">Beschwerde über uns</h2>
-      <p>
-        Sagen Sie es möglichst zuerst uns — das geht meistens schneller. Sie
-        müssen das aber nicht, und Sie haben jederzeit das
-        <strong>Beschwerderecht bei einer Aufsichtsbehörde</strong>:
-      </p>
-      <ul>
-        <li>
-          <strong>EU / EWR:</strong> die Datenschutz-Aufsichtsbehörde des
-          Landes, in dem Sie leben oder arbeiten oder in dem der mutmaßliche
-          Verstoß stattgefunden hat — in Deutschland die oder der
-          Landesbeauftragte für den Datenschutz Ihres Bundeslandes, in
-          Österreich die Datenschutzbehörde. Die vollständige Liste steht bei
-          <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en"
-            >edpb.europa.eu</a
-          >
-        </li>
-        <li>
-          <strong>Vereinigtes Königreich:</strong> das Information
-          Commissioner's Office — <a href="https://ico.org.uk/">ico.org.uk</a>
-        </li>
-        <li>
-          <strong>Türkei:</strong> Kişisel Verileri Koruma Kurumu / Kurulu —
-          <a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>
-        </li>
-      </ul>
-
-      <h2 id="retention-de">Wie lange etwas aufbewahrt wird</h2>
-      <ul>
-        <li>
-          <strong>Auf Ihrer Uhr:</strong> so lange, wie Sie es dort behalten.
-          Daylume lässt Ihre Inhalte nicht verfallen und löscht sie nicht von
-          selbst; beim Löschen der App verschwindet ihr Container mit allem
-          darin.
-        </li>
-        <li>
-          <strong>Support-E-Mail:</strong> nur so lange, wie wir sie zur
-          Bearbeitung Ihrer Nachricht brauchen, und spätestens nach
-          <strong>12 Monaten</strong> gelöscht — es sei denn, ein Gesetz
-          verpflichtet uns, einen bestimmten Beleg länger aufzubewahren (etwa
-          das türkische Steuer- und Handelsbuchführungsrecht, wenn Ihre
-          Nachricht einen Kauf betrifft).
-        </li>
-        <li>
-          <strong>Alles andere:</strong> nichts, weil es nichts gibt. Wir
-          betreiben keine Datenbank, führen keine Sicherung Ihrer Inhalte und
-          schreiben keine Protokolldatei, in der Ihre Daten vorkommen.
-        </li>
-      </ul>
-
-      <h2 id="transfer-de">Übermittlungen in Drittländer</h2>
-      <ul>
-        <li>
-          Wir übermitteln Ihre Daten nirgendwohin, weil wir sie nicht erhalten.
-        </li>
-        <li>
-          <strong>Die einzige Ausnahme ist E-Mail.</strong> Wenn Sie uns
-          schreiben, erreicht Ihre Nachricht uns in der
-          <strong>Türkei</strong> — außerhalb des EWR und des Vereinigten
-          Königreichs, und für die Türkei gibt es keinen
-          EU-Angemessenheitsbeschluss. Diese Übermittlung findet statt, weil Sie
-          sich entschieden haben, uns zu kontaktieren, und sie ist erforderlich,
-          um Ihnen zu antworten (Art. 49 Abs. 1 lit. b DSGVO). Wir verwenden sie
-          für nichts anderes und geben sie an niemanden weiter.
-        </li>
-        <li>
-          <strong>Die optionale Ortsnamen-Suche</strong> sendet eine Koordinate
-          an Apples Geocoding-Dienst, wo immer Apple ihn betreibt. Diese
-          Verarbeitung und jede damit verbundene Übermittlung richten sich nach
-          <a href="https://www.apple.com/legal/privacy/"
-            >Apples Datenschutzrichtlinie</a
-          >
-          und Apples eigenen Garantien — wir sind daran nicht beteiligt und
-          erhalten nichts.
-        </li>
-      </ul>
-
-      <h2 id="children-de">Kinder</h2>
-      <p>
-        Daylume ist mit 4+ eingestuft und richtet sich nicht besonders an
-        Kinder. Die App erfasst von niemandem etwas, Kinder eingeschlossen,
-        sodass kein Mechanismus für eine elterliche Einwilligung nötig ist oder
-        angeboten wird.
-      </p>
-
-      <h2 id="changes-de">Änderungen dieser Erklärung</h2>
-      <p>
-        Ändert sich diese Datenschutzerklärung, wird die neue Fassung
-        <em>vor</em> ihrem Inkrafttreten unter dieser Adresse veröffentlicht,
-        und das Datum oben ändert sich mit. Rückwirkend wird nichts geändert.
-      </p>
-
-      <h2 id="contact-de">Kontakt</h2>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
-      </p>
-
-      <h2 id="ja">日本語</h2>
-      <div class="sum">
         <p>
-          Daylumeのアカウントや追跡用サーバーはありません。太陽と月の計算は時計上で行います。空の予報では座標をApple
-          Weatherに送信するため、通信が必要です。Appleでの購入、任意の地名検索、共有にも通信を使う場合があります。
+          Yerel bildirimler ve Canlı Etkinlik kilit ekranında yer ve tahmin
+          bilgisi gösterebilir. Siri ile Kestirmeler kayıtlı konumu ve son
+          tahmini kullanabilir. Sky Card GPS koordinatı içermez, yer adı yalnız
+          siz açarsanız eklenir. Kartın alıcısını ve takvime eklenecek etkinliği
+          siz seçersiniz. İzinleri Ayarlar’dan yönetebilirsiniz.
         </p>
-      </div>
-      <h3>時計に保存する情報</h3>
-      <p>
-        Daylumeは最後の座標と取得時刻、任意の地名、通知の設定、アプリの設定を、コンプリケーションと共有するローカルのアプリ領域に保存します。1.5では撮影の目的も保存します。開発者は位置情報や撮影プランを受け取らず、追跡やアカウントのサーバーを運用しません。
-      </p>
-      <h3>位置情報と任意の地名検索</h3>
-      <p>
-        位置情報の許可は太陽と月の現象を計算するために使います。地名検索は初期設定でオフです。設定から有効にすると座標をAppleのジオコーディングサービスに送信します。オフにすると保存した地名を削除します。接続がなくても保存した位置で計算できます。
-      </p>
-      <h3>Apple Weatherによる空の予報</h3>
-      <p>
-        現在または保存済みの位置情報がある場合、アプリはWeatherKitを通じてApple
-        Weatherから1時間ごとの雲量と降水確率の予報を自動で取得します。リクエストには座標と予報の対象時間帯が含まれます。予報結果はアプリのメモリ内に保持し、リクエストを制限するための1日ごとの回数カウンターを端末内に保存します。これらのリクエストは開発者のサーバーではなくAppleへ送信します。
-      </p>
-      <p>
-        予報専用のオフスイッチはありません。地名検索をオフにしても、停止するのはジオコーディングだけです。予報のリクエストには保存済みの位置情報を引き続き使用する場合があります。インターネット接続がなくても、太陽と月の計算には保存済みの位置情報を使えます。
-      </p>
-      <h3>Appleのサービスと購入</h3>
-      <p>
-        太陽と月の計算にサーバーは不要です。StoreKitはサブスクリプション情報の取得、購入の処理・復元、利用資格の確認のためAppleと通信する場合があります。Appleは独自のプライバシー条件で購入情報を扱います。アプリはProを有効にするための取引情報を受け取りますが、当方は決済や購入検証のサーバーを運用しません。
-      </p>
-      <h3>共有</h3>
-      <p>
-        共有は任意です。最初に撮影の目的、光の状態、日付と時間帯、時計のタイムゾーン、App
-        Storeへのリンクを含む全文を確認できます。座標や地名は含みません。続行するとwatchOSと選んだアプリまたは送信先がそれぞれの条件で文章を扱います。プレビューを見るだけでは送信しません。
-      </p>
-      <h2 id="who-ja">個人情報取扱事業者（管理者）</h2>
-      <p>
-        Daylumeを開発・提供しているのは<strong>Berke Kahraman</strong
-        >（トルコで登録された 個人事業主／<em>şahıs firması</em
-        >）です。EU・英国の一般データ保護規則（GDPR）にいう
-        <em>管理者</em>、トルコ個人情報保護法第6698号（KVKK）にいう<em
-          >veri sorumlusu</em
-        >、 そして日本の個人情報の保護に関する法律（個人情報保護法・APPI）にいう
-        <strong>個人情報取扱事業者</strong
-        >に当たります。日本にお住まいの方に対してDaylumeを
-        提供するにあたって取得する個人情報については、同法の域外適用の対象となり得るため、
-        本項以下では同法が求める事項もあわせて記載しています。
-      </p>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
-      </p>
-      <p>
-        一人の事業者であるため、データ保護責任者もEU域内の代理人もいません。プライバシーに
-        関するお問い合わせは開発者本人が読み、通常は数日以内に返信します。
-      </p>
-
-      <h2 id="basis-ja">利用目的と法的根拠</h2>
-      <p>
-        個人情報保護法第17条・第21条に基づき、取得する情報とその<strong>利用目的</strong>は
-        次のとおりです。目的外の利用は行いません。
-      </p>
-      <ul>
-        <li>
-          <strong>Daylumeがお使いの時計に保持するもの</strong> —
-          当方はこれを取り扱って
-          いません。当方に届かないからです。それはお客様の端末の中に、お客様の管理のもとにあり、
-          アプリを削除すれば消えます。当方の側に取扱いがないため、当方について述べるべき法的根拠も
-          ありません。
-        </li>
-        <li>
-          <strong>位置情報の許可</strong> —
-          システムのダイアログでお客様が与えるもので、
-          「設定」からいつでも取り消せます。これは同意（GDPR第6条1項(a)／KVKK第5条1項）に
-          当たり、日本の個人情報保護法では、位置情報の利用目的は上記のとおり特定・明示されています
-          （第17条・第21条）。座標が当方に届くことはありません。
-        </li>
-        <li>
-          <strong>任意の地名検索</strong> —
-          初期状態はオフなので、これが行われるのは
-          お客様がオンにした場合だけです。これも同意であり、受け取るのはAppleであって当方では
-          ありません。
-        </li>
-        <li>
-          <strong>当方にメールをお送りいただいた場合</strong> —
-          返信するために、お客様の
-          アドレスとお書きになった内容を取り扱います。利用目的はお問い合わせへの対応のみです。
-          法的根拠：GDPR第6条1項(b)（お客様の求めに応じた措置）および第6条1項(f)（アプリを
-          購入された方を支援するという正当な利益）。KVKKでは第5条2項(c)および(f)。個人情報保護法
-          では、この利用目的の範囲でのみ取り扱います。
-        </li>
-        <li>
-          <strong>お客様の購入</strong> —
-          販売の契約はお客様とAppleとの間のものです。Apple が販売者（merchant of
-          record）であり、Apple自身が管理者です。当方は氏名・住所・
-          メールアドレス・支払情報のいずれも受け取らず、App Store
-          Connectで匿名の販売合計を 見るだけです。
-        </li>
-      </ul>
-      <p>
-        GDPR第22条・KVKK第11条(g)にいう自動化された意思決定も、いかなるプロファイリングも
-        行いません。
-      </p>
-      <p>
-        <strong>第三者提供</strong
-        >（個人情報保護法第27条）は行いません。個人データを第三者に
-        提供したり、共同利用したり、取扱いを外部に委託したりしていません。
-      </p>
-
-      <h2 id="rights-ja">お客様の権利</h2>
-      <p>
-        GDPR（第15条〜第22条）およびKVKK（第11条）に基づき、当方が保有するお客様の個人
-        データについて、<strong>アクセス</strong>、正確でないものの<strong>訂正</strong>、
-        <strong>消去</strong>、取扱いの<strong>制限</strong>、機械可読な形式での
-        <strong>データポータビリティ</strong
-        >、正当な利益に基づく取扱いへの<strong>異議</strong>を
-        求めることができます。同意に基づくもの — たとえば許可のダイアログ —
-        については、
-        <strong>いつでも同意を撤回</strong
-        >でき、撤回前に行われたことの適法性は影響を受けません。
-      </p>
-      <p>
-        日本の個人情報保護法に基づき、お客様は当方が保有する保有個人データについて、
-        <strong>利用目的の通知</strong
-        >（第32条3項）、<strong>開示請求</strong>（第33条）、
-        内容が事実でない場合の<strong>訂正・追加・削除</strong>（第34条）、法令違反がある場合の
-        <strong>利用停止・消去</strong
-        >および<strong>第三者提供の停止</strong>（第35条）を
-        請求することができます。
-      </p>
-      <p>
-        <strong>手続き：</strong>
-        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a
-        >宛てに、ご希望の
-        内容をお書きください。ご本人であることを確認できる範囲で、遅滞なく、原則として
-        <strong>30日以内</strong
-        >に対応します（GDPRでは1か月以内）。手数料はいただきません。
-      </p>
-      <p>
-        <strong>ただし、実際にはそのほとんどに当方は必要ありません。</strong
-        >Daylumeが扱う
-        データはお使いの時計の中にあります。アプリの中で削除する、「設定」で許可を取り消す、
-        あるいはアプリを削除する —
-        それで消えます。お求めいただいても、当方はそれを取り出すことも、
-        復元することも、お渡しすることもできません。複製を一度も持ったことがないからです。
-      </p>
-
-      <h2 id="complain-ja">苦情の申し立て</h2>
-      <p>
-        できればまず当方にお知らせください。たいていはそれが一番早い方法です。ただしその義務は
-        なく、監督機関に苦情を申し立てる権利はいつでもあります。
-      </p>
-      <ul>
-        <li>
-          <strong>日本：</strong>個人情報保護委員会 —
-          <a href="https://www.ppc.go.jp/">ppc.go.jp</a
-          >（個人情報保護法第40条に基づき、
-          当方も苦情の適切かつ迅速な処理に努めます）
-        </li>
-        <li>
-          <strong>EU／EEA：</strong
-          >お住まいの国、お勤めの国、または問題が起きたと考えられる
-          国のデータ保護機関 — 一覧は
-          <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en"
-            >edpb.europa.eu</a
-          >
-        </li>
-        <li>
-          <strong>英国：</strong>Information Commissioner's Office —
-          <a href="https://ico.org.uk/">ico.org.uk</a>
-        </li>
-        <li>
-          <strong>トルコ：</strong>Kişisel Verileri Koruma Kurumu / Kurulu —
-          <a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>
-        </li>
-      </ul>
-
-      <h2 id="retention-ja">保有期間</h2>
-      <ul>
-        <li>
-          <strong>お使いの時計の中：</strong
-          >お客様がそこに置いておく限りです。Daylumeは
-          お客様の内容を期限切れにしたり自動的に削除したりしません。アプリを削除すると、その
-          コンテナと中身がすべて消えます。
-        </li>
-        <li>
-          <strong>サポートのメール：</strong
-          >お客様のご連絡に対応するために必要な期間だけ
-          保管し、遅くとも<strong>12か月</strong>以内に削除します。ただし、特定の記録をより長く
-          保存することを法令が求める場合を除きます（たとえば、ご連絡が購入に関するものである
-          場合のトルコの税務・商業帳簿の規定）。
-        </li>
-        <li>
-          <strong>それ以外のすべて：</strong
-          >ありません。何もないからです。データベースを
-          運用しておらず、お客様の内容のバックアップも取らず、お客様のデータが含まれるログ
-          ファイルも書いていません。
-        </li>
-      </ul>
-
-      <h2 id="transfer-ja">外国にある第三者への提供</h2>
-      <ul>
-        <li>
-          当方はお客様のデータをどこにも移転していません。そもそも受け取っていないからです。
-        </li>
-        <li>
-          <strong>唯一の例外はメールです。</strong
-          >当方にお書きになると、そのメッセージは
-          <strong>トルコ</strong
-          >にいる当方に届きます。トルコはEEAと英国の外にあり、EUの十分性
-          認定もありません。この移転は、お客様が当方に連絡することを選ばれたために生じるもので、
-          返信のために必要です（GDPR第49条1項(b)）。ほかの目的には使わず、誰にも渡しません。
-          なお日本の個人情報保護法との関係では、これは「外国にある<em>第三者</em>への提供」
-          （第28条）ではありません。トルコに所在する当方自身が個人情報取扱事業者であり、
-          受け取っているのが当方自身だからです。
-        </li>
-        <li>
-          <strong>任意の地名検索</strong
-          >は、Appleが運用する場所がどこであれ、Appleの
-          ジオコーディングサービスへ座標を送信します。この取扱いとそれに伴う移転はすべて
-          <a href="https://www.apple.com/legal/privacy/"
-            >Appleのプライバシーポリシー</a
-          >と
-          Apple自身の保護措置に従います。当方はこれに関与せず、何も受け取りません。
-        </li>
-      </ul>
-
-      <h2 id="children-ja">お子様について</h2>
-      <p>
-        Daylumeの年齢制限は4+で、特にお子様に向けたものではありません。お子様を含め、
-        誰からも何も収集しないため、保護者の同意を得る仕組みは必要でも提供されるものでも
-        ありません。
-      </p>
-
-      <h2 id="changes-ja">本ポリシーの変更</h2>
-      <p>
-        本ポリシーを変更する場合は、効力が生じる<em>前</em>に新しい版をこのアドレスで公開し、
-        冒頭の日付も同時に更新します。遡って変更することはありません。
-      </p>
-
-      <h2 id="contact-ja">お問い合わせ</h2>
-      <p class="addr">
-        Berke Kahraman<br />Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br />06010
-        Keçiören / Ankara, Türkiye<br /><a href="mailto:brkekahraman@icloud.com"
-          >brkekahraman@icloud.com</a
-        >
-      </p>
-
-      <p class="foot">
-        © 2026 Berke Kahraman · Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104,
-        06010 Keçiören / Ankara, Türkiye ·
-        <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>
-      </p>
+        <p>
+          Satın almaları Apple işler. Destek e-postaları Türkiye’de alınır ve
+          yasal zorunluluklar dışında en çok 12 ay tutulur. Erişim, düzeltme ve
+          silme talepleriniz için
+          <a href="#contact-en">Berke Kahraman’a ulaşın</a>.
+          <a href="#en">İngilizce politikanın tamamı</a>.
+        </p>
+      </section>
+      <section lang="de">
+        <h2 id="de">Datenschutz im Überblick</h2>
+        <p>
+          Daylume funktioniert auf iPhone, iPad und Apple Watch ohne Konto,
+          Werbung oder Tracking. Sonnen- und Mondzeiten werden lokal berechnet.
+          Gespeicherte Orte, Horizontmessungen, aktuelle Vorhersagen, das
+          Himmelstagebuch und GO-Antworten bleiben auf dem Gerät. Widgets nutzen
+          lokale Daten. Sie können Orte löschen und das Tagebuch in der App
+          leeren.
+        </p>
+        <p>
+          Für Vorhersagen erhält Apple über WeatherKit die Koordinaten des
+          gewählten Ortes und gegebenenfalls weiterer Punkte in Richtung der
+          Sonne. Suchbegriffe gehen an Apple Karten. Die optionale
+          Ortsnamensuche übermittelt Apple die Position. Mit Ihrer Erlaubnis
+          verarbeitet die App das Kamerabild auf dem Gerät. Auch ein Standbild
+          bleibt nur im Arbeitsspeicher. Bei einer gespeicherten Messung bleiben
+          Ort und Winkel erhalten.
+        </p>
+        <p>
+          Lokale Mitteilungen und Live-Aktivitäten können auf dem
+          Sperrbildschirm Ort und Vorhersage anzeigen. Siri und Kurzbefehle
+          können den gespeicherten Ort und die letzte Vorhersage verwenden. Die
+          Sky Card enthält keine GPS-Koordinaten und nur auf Wunsch den
+          Ortsnamen. Sie wählen Empfänger und Kalendereinträge selbst und
+          verwalten Berechtigungen in den Einstellungen.
+        </p>
+        <p>
+          Apple wickelt Käufe ab. Support-E-Mails werden in der Türkei empfangen
+          und vorbehaltlich gesetzlicher Pflichten höchstens zwölf Monate
+          gespeichert. Für Auskunft, Berichtigung oder Löschung
+          <a href="#contact-en">kontaktieren Sie Berke Kahraman</a>.
+          <a href="#en">Vollständige Richtlinie auf Englisch</a>.
+        </p>
+      </section>
+      <section lang="ja">
+        <h2 id="ja">プライバシーの概要</h2>
+        <p>
+          Daylume は iPhone、iPad、Apple Watch
+          でアカウントなしで利用できます。広告やトラッキングはありません。太陽と月の時刻は端末内で計算します。保存した場所、地平線の測定値、最近の予報、空の記録、GO
+          への回答は端末に保存されます。ウィジェットも端末内のデータを使います。アプリで場所の削除や記録の消去ができます。
+        </p>
+        <p>
+          予報の取得時には、選択した場所と、必要に応じて太陽の方向にある地点の座標を
+          WeatherKit 経由で Apple に送信します。場所の検索語は Apple
+          マップに送られます。地名の取得をオンにした場合は位置情報を Apple
+          に送ります。許可を得てカメラ映像を端末内で処理します。静止させた画像もメモリ内にだけ保持し、写真やディスクには保存しません。測定結果を保存すると位置と角度が記録されます。
+        </p>
+        <p>
+          ローカル通知やライブアクティビティでは、ロック画面に場所や予報が表示されることがあります。Siri
+          とショートカットでは端末内の場所と最近の予報を使えます。Sky Card に
+          GPS
+          座標は含まれません。地名は選択した場合に限り表示されます。共有先やカレンダーへの追加はご自身で選び、権限は設定で管理できます。
+        </p>
+        <p>
+          購入手続きは Apple
+          が行います。サポートメールはトルコで受信し、法律上の義務がある場合を除き最長12か月保存します。開示、訂正、削除は
+          <a href="#contact-en">Berke Kahraman までご連絡ください</a>。<a
+            href="#en"
+            >英語の全文</a
+          >。
+        </p>
+      </section>
+      <p class="foot">© 2026 Berke Kahraman</p>
     </div>
   </body>
 </html>
