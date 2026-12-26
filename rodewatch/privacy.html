@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rodewatch — Privacy Policy</title>
-<meta name="description" content="Rodewatch watches your anchor swing circle and taps your wrist the moment it drags — plus race starts and MOB, all on-device. Privacy policy.">
+<meta name="description" content="How Rodewatch handles anchor watches, alerts, maps and man-overboard marks. Privacy policy.">
 <link rel="canonical" href="https://berkemd.github.io/wristsuite/rodewatch/privacy.html">
 <meta name="theme-color" content="#0b0b14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rodewatch">
 <meta property="og:title" content="Rodewatch — Privacy Policy">
 <meta property="og:url" content="https://berkemd.github.io/wristsuite/rodewatch/privacy.html">
-<meta property="og:description" content="Rodewatch watches your anchor swing circle and taps your wrist the moment it drags — plus race starts and MOB, all on-device. Privacy policy.">
+<meta property="og:description" content="How Rodewatch handles anchor watches, alerts, maps and man-overboard marks. Privacy policy.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Rodewatch — Privacy Policy">
-<meta name="twitter:description" content="Rodewatch watches your anchor swing circle and taps your wrist the moment it drags — plus race starts and MOB, all on-device. Privacy policy.">
+<meta name="twitter:description" content="How Rodewatch handles anchor watches, alerts, maps and man-overboard marks. Privacy policy.">
 <style>
 body{background:#0b0b14;color:#f3f0ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:0}
 .wrap{max-width:680px;margin:0 auto;padding:44px 24px 80px}
@@ -36,7 +36,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 <div class="wrap">
   <p class="back"><a href="index.html">← Rodewatch</a></p>
   <h1>Privacy Policy / Gizlilik Politikası</h1>
-  <p class="lang"><em>Last updated / Son güncelleme: December 4, 2026 · 4 Aralık 2026</em><br>
+  <p class="lang"><em>Last updated / Son güncelleme: December 26, 2026 · 26 Aralık 2026</em><br>
   <a href="#en" lang="en">English</a> · <a href="#tr" lang="tr">Türkçe</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#ja" lang="ja">日本語</a><br>
   All four versions say the same thing; if they ever differ, the English text is
   the reference. /
@@ -76,7 +76,8 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   The <code>NSHealthUpdateUsageDescription</code> string exists only because
   HealthKit requires the key to be present.</p>
   <h3>Location records on your device</h3>
-  <p>During an armed watch, Rodewatch saves the anchor coordinates, radius, recent fixes and alarm state so it can resume after an interruption. It also keeps the most recent night report. The logbook can hold up to 200 nights, including track points, times and notes you enter. The man-overboard mark is held in memory for the session.</p>
+  <p>During an armed watch, Rodewatch saves the anchor coordinates, radius, recent fixes and alarm state so it can resume after an interruption. It also keeps the most recent night report. The logbook can hold up to 200 nights, including track points, times and notes you enter. In version 2.2, the man-overboard position and time are saved on your device. If you reopen the app within 12 hours, it can restore the mark. Clearing the mark removes the saved copy. An expired mark is discarded when the app next checks it.</p>
+  <p>With your permission and the system alarm setting enabled, Rodewatch can use AlarmKit to show a local alert. A Live Activity can display watch status and distance on the Lock Screen, where others may see them.</p>
   <h3>Maps, purchases and sharing</h3>
   <p>On iPhone or iPad, opening the map can request map imagery from Apple for the area on screen. The App Store handles purchases and restores. If you export GPX, the file includes coordinates and timestamps. You choose where to save or send it in the system share sheet. Apple Weather forecasts were removed in 2.1. On earlier versions with that option, enabling it sends your position to Apple for a forecast. <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a></p>
 
@@ -215,7 +216,8 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   yazmaz. <code>NSHealthUpdateUsageDescription</code> metni yalnızca HealthKit bu
   anahtarın bulunmasını zorunlu kıldığı için vardır.</p>
   <h3>Cihazında tutulan konum kayıtları</h3>
-  <p>Nöbet açıkken Rodewatch, kesintiden sonra devam edebilmek için çapa koordinatlarını, yarıçapı, son konum ölçümlerini ve alarm durumunu kaydeder. Son gecenin raporunu da saklar. Seyir defterinde iz noktaları, saatler ve yazdığın notlarla birlikte en fazla 200 gece tutulur. Denize düşen kişi işareti oturum boyunca bellekte kalır.</p>
+  <p>Nöbet açıkken Rodewatch, kesintiden sonra devam edebilmek için çapa koordinatlarını, yarıçapı, son konum ölçümlerini ve alarm durumunu kaydeder. Son gecenin raporunu da saklar. Seyir defterinde iz noktaları, saatler ve yazdığın notlarla birlikte en fazla 200 gece tutulur. 2.2 sürümünde denize düşen kişi işaretinin konumu ve zamanı cihazına kaydedilir. Uygulamayı 12 saat içinde yeniden açarsan işaret geri yüklenebilir. İşareti temizlediğinde kayıt silinir. Süresi dolan kayıt bir sonraki kontrolde kaldırılır.</p>
+  <p>İzin verirsen ve sistem alarmı ayarı açıksa Rodewatch, AlarmKit ile yerel alarm gösterebilir. Canlı Etkinlik (Live Activity) nöbet durumunu ve mesafeyi Kilit Ekranında gösterebilir. Ekranı gören başkaları da bu bilgileri okuyabilir.</p>
   <h3>Haritalar, satın almalar ve paylaşım</h3>
   <p>iPhone veya iPad’de haritayı açtığında ekrandaki bölgenin harita görüntüleri Apple’dan istenebilir. Satın alma ve geri yükleme işlemlerini App Store yürütür. GPX dosyası koordinatları ve zaman damgalarını içerir. Dosyayı nereye kaydedeceğini veya kime göndereceğini sistemin paylaşım ekranında sen seçersin. Apple Hava Durumu tahmini 2.1 sürümünde kaldırıldı. Bu seçeneği içeren eski sürümlerde tahmini açarsan konumun Apple’a gönderilir. <a href="https://www.apple.com/legal/privacy/">Apple’ın gizlilik politikası</a></p>
 
@@ -362,7 +364,8 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   Zeichenkette <code>NSHealthUpdateUsageDescription</code> existiert nur, weil
   HealthKit das Vorhandensein des Schlüssels verlangt.</p>
   <h3>Standortdaten auf Ihrem Gerät</h3>
-  <p>Während der Ankerwache speichert Rodewatch die Ankerkoordinaten, den Radius, die letzten Positionsmessungen und den Alarmzustand, damit die Wache nach einer Unterbrechung fortgesetzt werden kann. Der letzte Nachtbericht bleibt gespeichert. Das Logbuch fasst bis zu 200 Nächte mit Trackpunkten, Uhrzeiten und eigenen Notizen. Die Mann-über-Bord-Markierung bleibt für die laufende Sitzung im Arbeitsspeicher.</p>
+  <p>Während der Ankerwache speichert Rodewatch die Ankerkoordinaten, den Radius, die letzten Positionsmessungen und den Alarmzustand, damit die Wache nach einer Unterbrechung fortgesetzt werden kann. Der letzte Nachtbericht bleibt gespeichert. Das Logbuch fasst bis zu 200 Nächte mit Trackpunkten, Uhrzeiten und eigenen Notizen. Ab Version 2.2 werden Ort und Uhrzeit der Mann-über-Bord-Markierung auf Ihrem Gerät gespeichert. Wenn Sie die App innerhalb von 12 Stunden erneut öffnen, kann sie die Markierung wiederherstellen. Beim Löschen der Markierung wird die gespeicherte Kopie entfernt. Abgelaufene Einträge werden bei der nächsten Prüfung verworfen.</p>
+  <p>Mit Ihrer Erlaubnis und bei aktiviertem Systemalarm kann Rodewatch über AlarmKit lokal warnen. Eine Live Activity kann den Status der Ankerwache und die Entfernung auf dem Sperrbildschirm anzeigen. Diese Angaben können auch für andere sichtbar sein.</p>
   <h3>Karten, Käufe und Freigaben</h3>
   <p>Beim Öffnen der Karte auf dem iPhone oder iPad können Kartenbilder für den sichtbaren Ausschnitt von Apple geladen werden. Käufe und deren Wiederherstellung laufen über den App Store. Ein GPX-Export enthält Koordinaten und Zeitstempel. Im Teilen-Menü wählen Sie, wo Sie die Datei speichern oder an wen Sie sie senden. Die Wettervorhersage von Apple wurde mit Version 2.1 entfernt. In älteren Versionen mit dieser Option wird Ihre Position an Apple gesendet, wenn Sie die Vorhersage einschalten. <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a></p>
 
@@ -516,7 +519,8 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <code>NSHealthUpdateUsageDescription</code>の文言は、HealthKitがこのキーの存在を必須と
   しているためだけに存在します。</p>
   <h3>端末に保存される位置情報</h3>
-  <p>錨泊監視中は、中断後に再開できるよう、錨の座標、監視半径、直近の測位結果、アラームの状態を保存します。直近の夜間レポートも保存します。航海日誌には、航跡の地点、時刻、ご自身で入力したメモを最大200泊分記録できます。落水者の位置マークは、そのセッション中だけメモリに保持されます。</p>
+  <p>錨泊監視中は、中断後に再開できるよう、錨の座標、監視半径、直近の測位結果、アラームの状態を保存します。直近の夜間レポートも保存します。航海日誌には、航跡の地点、時刻、ご自身で入力したメモを最大200泊分記録できます。バージョン2.2では、落水者マークの位置と時刻を端末に保存します。12時間以内にアプリを再度開くと、マークを復元できます。マークを消すと保存データも削除され、期限を過ぎた記録は次の確認時に破棄されます。</p>
+  <p>許可を与え、システムアラームの設定を有効にすると、RodewatchはAlarmKitで端末上に警報を表示できます。ライブアクティビティ（Live Activity）ではロック画面に監視状況と距離が表示される場合があり、ほかの人の目に触れる可能性があります。</p>
   <h3>地図、購入、共有</h3>
   <p>iPhoneまたはiPadで地図を開くと、表示範囲の地図画像をAppleから取得することがあります。購入と購入履歴の復元はApp Storeが処理します。GPXファイルには座標と時刻が含まれます。保存先や送信先はシステムの共有画面でご自身が選びます。Appleの天気予報機能はバージョン2.1で削除されました。この機能がある旧バージョンでは、有効にすると予報を取得するために現在地をAppleに送信します。 <a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a></p>
 
