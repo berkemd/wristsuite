@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rodewatch — Privacy Policy</title>
-<meta name="description" content="Rodewatch watches your anchor swing circle and taps your wrist the moment it drags — plus race starts and MOB, all on-device. Privacy policy.">
+<meta name="description" content="How Rodewatch handles anchor watches, alerts, maps and man-overboard marks. Privacy policy.">
 <link rel="canonical" href="https://berkemd.github.io/wristsuite/rodewatch/privacy.html">
 <meta name="theme-color" content="#0b0b14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rodewatch">
 <meta property="og:title" content="Rodewatch — Privacy Policy">
 <meta property="og:url" content="https://berkemd.github.io/wristsuite/rodewatch/privacy.html">
-<meta property="og:description" content="Rodewatch watches your anchor swing circle and taps your wrist the moment it drags — plus race starts and MOB, all on-device. Privacy policy.">
+<meta property="og:description" content="How Rodewatch handles anchor watches, alerts, maps and man-overboard marks. Privacy policy.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Rodewatch — Privacy Policy">
-<meta name="twitter:description" content="Rodewatch watches your anchor swing circle and taps your wrist the moment it drags — plus race starts and MOB, all on-device. Privacy policy.">
+<meta name="twitter:description" content="How Rodewatch handles anchor watches, alerts, maps and man-overboard marks. Privacy policy.">
 <style>
 body{background:#0b0b14;color:#f3f0ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:0}
 .wrap{max-width:680px;margin:0 auto;padding:44px 24px 80px}
@@ -36,7 +36,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 <div class="wrap">
   <p class="back"><a href="index.html">← Rodewatch</a></p>
   <h1>Privacy Policy / Gizlilik Politikası</h1>
-  <p class="lang"><em>Last updated / Son güncelleme: December 4, 2026 · 4 Aralık 2026</em><br>
+  <p class="lang"><em>Last updated / Son güncelleme: December 27, 2026 · 27 Aralık 2026</em><br>
   <a href="#en" lang="en">English</a> · <a href="#tr" lang="tr">Türkçe</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#ja" lang="ja">日本語</a><br>
   All four versions say the same thing; if they ever differ, the English text is
   the reference. /
@@ -76,7 +76,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   The <code>NSHealthUpdateUsageDescription</code> string exists only because
   HealthKit requires the key to be present.</p>
   <h3>Location records on your device</h3>
-  <p>During an armed watch, Rodewatch saves the anchor coordinates, radius, recent fixes and alarm state so it can resume after an interruption. It also keeps the most recent night report. The logbook can hold up to 200 nights, including track points, times and notes you enter. The man-overboard mark is held in memory for the session.</p>
+  <p>During an armed watch, Rodewatch saves the anchor coordinates, radius, recent fixes and alarm state so it can resume after an interruption. It also keeps the most recent night report. The logbook can hold up to 200 nights, including track points, times and notes you enter. From version 2.2, the app also saves any safe-sector setting as part of the active watch and night records. If you enter latitude and longitude by hand, those coordinates become the saved anchor position.</p>
+  <p>In version 2.1 and earlier, the man-overboard (MOB) mark stays in memory for the app session. From version 2.2, Rodewatch saves the mark’s position and time on the device where you drop it. Rodewatch never sends the MOB position or time off this device. The app can restore the mark on launch if it is less than 12 hours old. To delete it, open MOB and tap Clear. The app removes an expired saved mark the next time it checks on launch.</p>
+  <p>From version 2.2, Apple WatchConnectivity sends a summary of the iPhone anchor watch to your own paired Apple Watch. The summary includes armed and alarm status, distance from the anchor when available, the alarm boundary and radius, whether the GPS reading is stale, the measurement and send times, and a session identifier when armed. The card uses this summary for display. Anchor and MOB coordinates, track points and logbook entries stay outside this transfer. The developer does not receive the summary.</p>
+  <p>With your permission and the system alarm setting enabled, Rodewatch can use AlarmKit to show a local alert. A Live Activity can display watch status and distance on the Lock Screen, where others may see them.</p>
   <h3>Maps, purchases and sharing</h3>
   <p>On iPhone or iPad, opening the map can request map imagery from Apple for the area on screen. The App Store handles purchases and restores. If you export GPX, the file includes coordinates and timestamps. You choose where to save or send it in the system share sheet. Apple Weather forecasts were removed in 2.1. On earlier versions with that option, enabling it sends your position to Apple for a forecast. <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a></p>
 
@@ -215,7 +218,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   yazmaz. <code>NSHealthUpdateUsageDescription</code> metni yalnızca HealthKit bu
   anahtarın bulunmasını zorunlu kıldığı için vardır.</p>
   <h3>Cihazında tutulan konum kayıtları</h3>
-  <p>Nöbet açıkken Rodewatch, kesintiden sonra devam edebilmek için çapa koordinatlarını, yarıçapı, son konum ölçümlerini ve alarm durumunu kaydeder. Son gecenin raporunu da saklar. Seyir defterinde iz noktaları, saatler ve yazdığın notlarla birlikte en fazla 200 gece tutulur. Denize düşen kişi işareti oturum boyunca bellekte kalır.</p>
+  <p>Nöbet açıkken Rodewatch, kesintiden sonra devam edebilmek için çapa koordinatlarını, yarıçapı, son konum ölçümlerini ve alarm durumunu kaydeder. Son gecenin raporunu da saklar. Seyir defterinde iz noktaları, saatler ve yazdığın notlarla birlikte en fazla 200 gece tutulur. 2.2’den itibaren uygulama, varsa güvenli sektör ayarını etkin nöbet ve gece kayıtlarında saklar. Enlem ve boylamı elle girersen bu koordinatlar çapa konumu olarak kaydedilir.</p>
+  <p>2.1 ve önceki sürümlerde denize düşen kişi (MOB) işareti uygulama oturumu boyunca bellekte tutulur. 2.2’den itibaren işaretin konumu ve zamanı, işareti koyduğun cihazda saklanır. MOB konumu ve zamanı bu cihazdan çıkmaz. Uygulama açıldığında işaret 12 saatten daha yeniyse geri yüklenebilir. İşareti silmek için MOB ekranını açıp Temizle seçeneğine dokun. Uygulama süresi geçmiş kaydı açılışta bir sonraki kontrolde kaldırır.</p>
+  <p>2.2’den itibaren Apple WatchConnectivity, iPhone’daki çapa nöbetinin özetini kendi eşleştirilmiş Apple Watch’una aktarır. Özet, nöbetin ve alarmın durumunu, ölçüm varsa çapaya uzaklığı, alarm sınırını ve yarıçapı, GPS ölçümünün eski olup olmadığını, ölçüm ve gönderim saatlerini ve nöbet açıkken oturum kimliğini içerir. Özet kartta gösterilir. Çapa ve MOB koordinatları, iz noktaları ve seyir defteri kayıtları bu aktarımın dışındadır. Geliştirici özeti almaz.</p>
+  <p>İzin verirsen ve sistem alarmı ayarı açıksa Rodewatch, AlarmKit ile yerel alarm gösterebilir. Canlı Etkinlik (Live Activity) nöbet durumunu ve mesafeyi Kilit Ekranında gösterebilir. Ekranı gören başkaları da bu bilgileri okuyabilir.</p>
   <h3>Haritalar, satın almalar ve paylaşım</h3>
   <p>iPhone veya iPad’de haritayı açtığında ekrandaki bölgenin harita görüntüleri Apple’dan istenebilir. Satın alma ve geri yükleme işlemlerini App Store yürütür. GPX dosyası koordinatları ve zaman damgalarını içerir. Dosyayı nereye kaydedeceğini veya kime göndereceğini sistemin paylaşım ekranında sen seçersin. Apple Hava Durumu tahmini 2.1 sürümünde kaldırıldı. Bu seçeneği içeren eski sürümlerde tahmini açarsan konumun Apple’a gönderilir. <a href="https://www.apple.com/legal/privacy/">Apple’ın gizlilik politikası</a></p>
 
@@ -362,7 +368,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   Zeichenkette <code>NSHealthUpdateUsageDescription</code> existiert nur, weil
   HealthKit das Vorhandensein des Schlüssels verlangt.</p>
   <h3>Standortdaten auf Ihrem Gerät</h3>
-  <p>Während der Ankerwache speichert Rodewatch die Ankerkoordinaten, den Radius, die letzten Positionsmessungen und den Alarmzustand, damit die Wache nach einer Unterbrechung fortgesetzt werden kann. Der letzte Nachtbericht bleibt gespeichert. Das Logbuch fasst bis zu 200 Nächte mit Trackpunkten, Uhrzeiten und eigenen Notizen. Die Mann-über-Bord-Markierung bleibt für die laufende Sitzung im Arbeitsspeicher.</p>
+  <p>Während der Ankerwache speichert Rodewatch die Ankerkoordinaten, den Radius, die letzten Positionsmessungen und den Alarmzustand, damit die Wache nach einer Unterbrechung fortgesetzt werden kann. Der letzte Nachtbericht bleibt gespeichert. Das Logbuch fasst bis zu 200 Nächte mit Trackpunkten, Uhrzeiten und eigenen Notizen. Ab Version 2.2 speichert die App einen eingestellten sicheren Sektor mit der laufenden Ankerwache und den Nachtaufzeichnungen. Von Hand eingegebene Breiten- und Längengrade werden als Ankerposition gespeichert.</p>
+  <p>In Version 2.1 und älter bleibt die Mann-über-Bord-Markierung (MOB) während der App-Sitzung im Arbeitsspeicher. Ab Version 2.2 speichert Rodewatch Position und Uhrzeit auf dem Gerät, auf dem Sie die Markierung gesetzt haben. Rodewatch sendet weder die MOB-Position noch den Zeitpunkt an andere Geräte oder Dienste. Beim Start kann die App eine Markierung wiederherstellen, die weniger als 12 Stunden alt ist. Zum Löschen öffnen Sie die MOB-Ansicht und tippen auf Löschen. Die App entfernt abgelaufene gespeicherte Markierungen bei der nächsten Prüfung beim Start.</p>
+  <p>Ab Version 2.2 überträgt Apple WatchConnectivity eine Zusammenfassung der iPhone-Ankerwache an Ihre eigene gekoppelte Apple Watch. Sie enthält den Aktivierungs- und Alarmstatus, den Abstand zum Anker, sofern verfügbar, die Alarmgrenze und den Radius, die Angabe, ob die GPS-Messung veraltet ist, die Mess- und Sendezeiten sowie bei aktiver Wache eine Sitzungskennung. Die Karte verwendet diese Angaben zur Anzeige. Anker- und MOB-Koordinaten, Trackpunkte und Logbucheinträge sind von der Übertragung ausgenommen. Der Entwickler erhält die Zusammenfassung nicht.</p>
+  <p>Mit Ihrer Erlaubnis und bei aktiviertem Systemalarm kann Rodewatch über AlarmKit lokal warnen. Eine Live Activity kann den Status der Ankerwache und die Entfernung auf dem Sperrbildschirm anzeigen. Diese Angaben können auch für andere sichtbar sein.</p>
   <h3>Karten, Käufe und Freigaben</h3>
   <p>Beim Öffnen der Karte auf dem iPhone oder iPad können Kartenbilder für den sichtbaren Ausschnitt von Apple geladen werden. Käufe und deren Wiederherstellung laufen über den App Store. Ein GPX-Export enthält Koordinaten und Zeitstempel. Im Teilen-Menü wählen Sie, wo Sie die Datei speichern oder an wen Sie sie senden. Die Wettervorhersage von Apple wurde mit Version 2.1 entfernt. In älteren Versionen mit dieser Option wird Ihre Position an Apple gesendet, wenn Sie die Vorhersage einschalten. <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a></p>
 
@@ -516,7 +525,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <code>NSHealthUpdateUsageDescription</code>の文言は、HealthKitがこのキーの存在を必須と
   しているためだけに存在します。</p>
   <h3>端末に保存される位置情報</h3>
-  <p>錨泊監視中は、中断後に再開できるよう、錨の座標、監視半径、直近の測位結果、アラームの状態を保存します。直近の夜間レポートも保存します。航海日誌には、航跡の地点、時刻、ご自身で入力したメモを最大200泊分記録できます。落水者の位置マークは、そのセッション中だけメモリに保持されます。</p>
+  <p>錨泊監視中は、中断後に再開できるよう、錨の座標、監視半径、直近の測位結果、アラームの状態を保存します。直近の夜間レポートも保存します。航海日誌には、航跡の地点、時刻、ご自身で入力したメモを最大200泊分記録できます。バージョン2.2以降では、安全セクターを設定すると、監視中のデータと夜間記録に保存されます。緯度と経度を手入力すると、その座標が錨の位置として保存されます。</p>
+  <p>バージョン2.1以前では、落水者（MOB）マークはアプリの実行中のみメモリに保持されます。バージョン2.2以降では、マークを付けた端末に位置と時刻が保存されます。RodewatchがMOBの位置や時刻をこの端末の外に送信することはありません。アプリ起動時に、マークを付けてから12時間未満であれば復元できます。削除するには、MOB画面を開いて消去をタップしてください。期限切れのマークは、次回の起動時に確認した際に削除されます。</p>
+  <p>バージョン2.2以降では、Apple WatchConnectivityを使って、iPhoneの錨泊監視の概要を利用者自身のペアリング済みApple Watchに送信します。概要には、監視のオン・オフと警報の状態、測定できた場合の錨までの距離、警報の境界と半径、GPS測位結果が古いかどうか、測定と送信の時刻、監視中のセッション識別子が含まれます。カードはこの情報を表示に使用します。錨や落水者マークの座標、航跡の地点、航海日誌の内容は転送されません。開発者に概要は送信されません。</p>
+  <p>許可を与え、システムアラームの設定を有効にすると、RodewatchはAlarmKitで端末上に警報を表示できます。ライブアクティビティ（Live Activity）ではロック画面に監視状況と距離が表示される場合があり、ほかの人の目に触れる可能性があります。</p>
   <h3>地図、購入、共有</h3>
   <p>iPhoneまたはiPadで地図を開くと、表示範囲の地図画像をAppleから取得することがあります。購入と購入履歴の復元はApp Storeが処理します。GPXファイルには座標と時刻が含まれます。保存先や送信先はシステムの共有画面でご自身が選びます。Appleの天気予報機能はバージョン2.1で削除されました。この機能がある旧バージョンでは、有効にすると予報を取得するために現在地をAppleに送信します。 <a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a></p>
 
