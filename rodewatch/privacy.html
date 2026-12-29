@@ -80,7 +80,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p>From version 2.2, Apple WatchConnectivity sends a summary of the iPhone anchor watch to your own paired Apple Watch. The summary includes armed and alarm status, distance from the anchor when available, the alarm boundary and radius, whether the GPS reading is stale, the measurement and send times, and a session identifier when armed. The card uses this summary for display. Anchor and MOB coordinates, track points and logbook entries stay outside this transfer. The developer does not receive the summary.</p>
   <p>With your permission and the system alarm setting enabled, Rodewatch can use AlarmKit to show a local alert. A Live Activity can display watch status and distance on the Lock Screen, where others may see them.</p>
   <h3>Optional shore monitoring</h3>
-  <p>In version 2.2, shore monitoring is optional and sharing is enabled on the boat device. The boat device and the second iPhone or iPad need an internet connection and must be signed in to iCloud. Shore alerts complement the alarm on the boat. Apple CloudKit saves the latest report in your private iCloud space. It includes the boat and anchor positions when available, measurement and send times, watch and alarm status, a watch identifier, and identifiers and times for drag and GPS-loss events. Your other devices signed in to the same Apple Account and people you invite can read the report. Rodewatch’s developer receives none of it. MOB marks, your track and logbook stay outside this transfer. Each report replaces the previous one. If you turn off sharing or disarm, the boat device replaces the last report with a status that contains no coordinates after it successfully updates iCloud. You can revoke an invitation in Manage private invitations. Revocation blocks new access but cannot remove information someone already saw or copied.</p>
+  <p>In version 2.2, shore monitoring is optional. You enable publishing on the boat device. The boat device and the second iPhone or iPad need an internet connection and must be signed in to iCloud with the same Apple Account. Shore alerts complement the alarm on the boat. Apple CloudKit saves the latest report in your private iCloud space. It includes the boat and anchor positions when available, measurement and send times, watch and alarm status, a watch identifier, and identifiers and times for drag and GPS-loss events. Only your devices signed in to iCloud with the same Apple Account can read the report. Rodewatch’s developer receives none of it. MOB marks, your track and logbook stay outside this transfer. Each report replaces the previous one. If you stop publishing or disarm, the boat device replaces the last report with a status that contains no coordinates after it successfully updates iCloud.</p>
   <h3>Maps, purchases and sharing</h3>
   <p>On iPhone or iPad, opening the map can request map imagery from Apple for the area on screen. The App Store handles purchases and restores. If you export GPX, the file includes coordinates and timestamps. You choose where to save or send it in the system share sheet. Apple Weather forecasts were removed in 2.1. On earlier versions with that option, enabling it sends your position to Apple for a forecast. <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a></p>
 
@@ -98,7 +98,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <h2 id="basis-en">Legal basis for anything that happens</h2>
   <ul>
     <li><strong>Local Rodewatch records on your device</strong> — you control the local records and the developer does not receive them.</li>
-    <li><strong>Optional shore monitoring</strong> — when you enable sharing, Rodewatch uses Apple CloudKit to store the latest report for your other devices and the people you invite. See the shore monitoring section above for how to stop sharing.</li>
+    <li><strong>Optional shore monitoring</strong> — when you enable publishing, Rodewatch uses Apple CloudKit to store the latest report for your devices signed in to iCloud with the same Apple Account. See the shore monitoring section above for how to stop publishing.</li>
     <li><strong>Location and Health permissions</strong> — granted by you in a
     system prompt, revocable at any time in Settings; consent, GDPR
     Art. 6(1)(a), and Art. 9(2)(a) explicit consent for the health-data
@@ -157,12 +157,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     with your message, and deleted within 12 months at the latest — unless a law
     requires us to keep a specific record longer (for example Turkish tax and
     commercial bookkeeping rules, if your message relates to a purchase).</li>
-    <li><strong>Shore reports:</strong> CloudKit holds the latest record. Stop sharing or disarm while the boat device is online and signed in to iCloud, and wait for the update before removing the app. If the update cannot reach iCloud, the last report can remain there. Removing the app does not itself update the CloudKit record or revoke invitations. Exported or copied data is managed where it was saved.</li>
+    <li><strong>Shore reports:</strong> CloudKit holds the latest record. Stop publishing or disarm while the boat device is online and signed in to iCloud, and wait for the update before removing the app. If the update cannot reach iCloud, the last report can remain there. Removing the app does not itself update the CloudKit record. Exported or copied data is managed where it was saved.</li>
   </ul>
 
   <h2 id="transfer-en">International transfers</h2>
   <ul>
-    <li>When you use shore monitoring, Apple CloudKit handles the report under Apple’s privacy policy. The devices and people you authorize can access it from other countries.</li>
+    <li>When you use shore monitoring, Apple CloudKit handles the report under Apple’s privacy policy. Your devices signed in to iCloud with the same Apple Account can access it from other countries.</li>
     <li><strong>Support email.</strong> If you write to us, your message reaches us in
     <strong>Türkiye</strong> — outside the EEA and the UK,
     and Türkiye has no EU adequacy decision. That transfer happens because you
@@ -217,7 +217,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p>2.2’den itibaren Apple WatchConnectivity, iPhone’daki çapa nöbetinin özetini kendi eşleştirilmiş Apple Watch’una aktarır. Özet, nöbetin ve alarmın durumunu, ölçüm varsa çapaya uzaklığı, alarm sınırını ve yarıçapı, GPS ölçümünün eski olup olmadığını, ölçüm ve gönderim saatlerini ve nöbet açıkken oturum kimliğini içerir. Özet kartta gösterilir. Çapa ve MOB koordinatları, iz noktaları ve seyir defteri kayıtları bu aktarımın dışındadır. Geliştirici özeti almaz.</p>
   <p>İzin verirsen ve sistem alarmı ayarı açıksa Rodewatch, AlarmKit ile yerel alarm gösterebilir. Canlı Etkinlik (Live Activity) nöbet durumunu ve mesafeyi Kilit Ekranında gösterebilir. Ekranı gören başkaları da bu bilgileri okuyabilir.</p>
   <h3>İsteğe bağlı kıyıdan izleme</h3>
-  <p>2.2 sürümünde kıyıdan izleme isteğe bağlıdır ve paylaşım teknedeki cihazdan açılır. Teknedeki cihazın ve ikinci iPhone veya iPad’in internete bağlı olması ve iCloud’a giriş yapmış olması gerekir. Kıyı uyarıları teknedeki alarmı tamamlar. Apple CloudKit en son raporu özel iCloud alanında saklar. Raporda varsa tekne ve çapanın konumu, ölçüm ve gönderim zamanları, nöbet ve alarm durumu, nöbet tanımlayıcısı ile sürüklenme ve GPS kaybı olaylarının tanımlayıcıları ve zamanları yer alır. Aynı Apple Hesabıyla giriş yaptığın diğer cihazların ve davet ettiğin kişiler raporu okuyabilir. Rodewatch geliştiricisi bu bilgileri almaz. MOB işaretleri, tekne izi ve seyir defteri bu aktarıma dahil edilmez. Her rapor bir öncekinin yerini alır. Paylaşımı veya nöbeti kapatırsan tekne cihazı iCloud’u güncellediğinde son raporun yerini koordinat içermeyen bir durum alır. Daveti Özel davetleri yönet ekranından iptal edebilirsin. İptal yeni erişimi keser. Daha önce görülmüş veya kopyalanmış bilgileri geri alamaz.</p>
+  <p>2.2 sürümünde kıyıdan izleme isteğe bağlıdır. Yayını teknedeki cihazdan açabilirsin. Teknedeki cihazın ve ikinci iPhone veya iPad’in internete bağlı olması ve her iki cihazda da aynı Apple Hesabıyla iCloud’a giriş yapılmış olması gerekir. Kıyı uyarıları teknedeki alarmı tamamlar. Apple CloudKit en son raporu özel iCloud alanında saklar. Raporda varsa tekne ve çapanın konumu, ölçüm ve gönderim zamanları, nöbet ve alarm durumu, nöbet tanımlayıcısı ile sürüklenme ve GPS kaybı olaylarının tanımlayıcıları ve zamanları yer alır. Raporu yalnızca aynı Apple Hesabıyla iCloud’a giriş yaptığın cihazlarında okuyabilirsin. Rodewatch geliştiricisi bu bilgileri almaz. MOB işaretleri, tekne izi ve seyir defteri bu aktarıma dahil edilmez. Her rapor bir öncekinin yerini alır. Yayını veya nöbeti kapatırsan tekne cihazı iCloud’u güncellediğinde son raporun yerini koordinat içermeyen bir durum alır.</p>
   <h3>Haritalar, satın almalar ve paylaşım</h3>
   <p>iPhone veya iPad’de haritayı açtığında ekrandaki bölgenin harita görüntüleri Apple’dan istenebilir. Satın alma ve geri yükleme işlemlerini App Store yürütür. GPX dosyası koordinatları ve zaman damgalarını içerir. Dosyayı nereye kaydedeceğini veya kime göndereceğini sistemin paylaşım ekranında sen seçersin. Apple Hava Durumu tahmini 2.1 sürümünde kaldırıldı. Bu seçeneği içeren eski sürümlerde tahmini açarsan konumun Apple’a gönderilir. <a href="https://www.apple.com/legal/privacy/">Apple’ın gizlilik politikası</a></p>
 
@@ -235,7 +235,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <h2 id="basis-tr">Hukuki dayanak</h2>
   <ul>
     <li><strong>Rodewatch’ın cihazında tuttuğu yerel kayıtlar</strong> — bu kayıtlar senin denetimindedir ve geliştiriciye ulaşmaz.</li>
-    <li><strong>İsteğe bağlı kıyıdan izleme</strong> — paylaşımı açtığında Rodewatch, diğer cihazlarının ve davet ettiğin kişilerin görebilmesi için son raporu Apple CloudKit’te saklar. Paylaşımı kapatmak için yukarıdaki kıyıdan izleme bölümüne bak.</li>
+    <li><strong>İsteğe bağlı kıyıdan izleme</strong> — yayını açtığında Rodewatch, aynı Apple Hesabıyla iCloud’a giriş yaptığın cihazların için son raporu Apple CloudKit’te saklar. Yayını kapatmak için yukarıdaki kıyıdan izleme bölümüne bak.</li>
     <li><strong>Konum ve Sağlık izinleri</strong> — sistem isteminde sen
     verirsin, Ayarlar'dan istediğin an geri alırsın; bu rızadır (GDPR
     m.6(1)(a); antrenman seansının gerektirdiği sağlık izni için m.9(2)(a) açık
@@ -296,12 +296,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     gereken süre boyunca saklanır ve en geç <strong>12 ay</strong> içinde
     silinir — bir kanun daha uzun saklamayı zorunlu kılmadıkça (örneğin mesajın
     bir satın almayla ilgiliyse vergi ve ticari defter mevzuatı).</li>
-    <li><strong>Kıyı raporları:</strong> CloudKit en son kaydı tutar. Teknedeki cihaz internete bağlıyken ve iCloud oturumu açıkken paylaşımı veya nöbeti kapat. Uygulamayı kaldırmadan önce güncellemenin iCloud’a ulaşmasını bekle. Güncelleme iCloud’a ulaşamazsa son rapor orada kalabilir. Uygulamayı kaldırmak CloudKit kaydını güncellemez ve davetleri iptal etmez. Dışa aktarılan veya kopyalanan verileri kaydedildikleri yerde yönetebilirsin.</li>
+    <li><strong>Kıyı raporları:</strong> CloudKit en son kaydı tutar. Teknedeki cihaz internete bağlıyken ve iCloud oturumu açıkken yayını veya nöbeti kapat. Uygulamayı kaldırmadan önce güncellemenin iCloud’a ulaşmasını bekle. Güncelleme iCloud’a ulaşamazsa son rapor orada kalabilir. Uygulamayı kaldırmak CloudKit kaydını güncellemez. Dışa aktarılan veya kopyalanan verileri kaydedildikleri yerde yönetebilirsin.</li>
   </ul>
 
   <h2 id="transfer-tr">Yurt dışına aktarım</h2>
   <ul>
-    <li>Kıyıdan izlemeyi kullandığında rapor, Apple’ın gizlilik politikasına göre Apple CloudKit tarafından işlenir. Yetki verdiğin cihazlar ve kişiler rapora başka ülkelerden erişebilir.</li>
+    <li>Kıyıdan izlemeyi kullandığında rapor, Apple’ın gizlilik politikasına göre Apple CloudKit tarafından işlenir. Aynı Apple Hesabıyla iCloud’a giriş yaptığın cihazlarından rapora başka ülkelerde de erişebilirsin.</li>
     <li><strong>Destek e-postası.</strong> Bize yazarsan mesajın
     <strong>Türkiye'ye</strong> ulaşır; Türkiye AEA ve BK dışındadır ve AB
     yeterlilik kararı yoktur. Bu aktarım, sen bizimle iletişim kurmayı seçtiğin
@@ -362,7 +362,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p>Ab Version 2.2 überträgt Apple WatchConnectivity eine Zusammenfassung der iPhone-Ankerwache an Ihre eigene gekoppelte Apple Watch. Sie enthält den Aktivierungs- und Alarmstatus, den Abstand zum Anker, sofern verfügbar, die Alarmgrenze und den Radius, die Angabe, ob die GPS-Messung veraltet ist, die Mess- und Sendezeiten sowie bei aktiver Wache eine Sitzungskennung. Die Karte verwendet diese Angaben zur Anzeige. Anker- und MOB-Koordinaten, Trackpunkte und Logbucheinträge sind von der Übertragung ausgenommen. Der Entwickler erhält die Zusammenfassung nicht.</p>
   <p>Mit Ihrer Erlaubnis und bei aktiviertem Systemalarm kann Rodewatch über AlarmKit lokal warnen. Eine Live Activity kann den Status der Ankerwache und die Entfernung auf dem Sperrbildschirm anzeigen. Diese Angaben können auch für andere sichtbar sein.</p>
   <h3>Optionale Überwachung vom Land</h3>
-  <p>In Version 2.2 ist die Überwachung vom Land optional. Sie aktivieren die Freigabe auf dem Gerät an Bord. Das Gerät an Bord und das zweite iPhone oder iPad benötigen eine Internetverbindung und müssen bei iCloud angemeldet sein. Warnungen an Land ergänzen den Alarm an Bord. Apple CloudKit speichert den neuesten Bericht in Ihrem privaten iCloud-Bereich. Er enthält, sofern verfügbar, die Positionen von Boot und Anker, Mess- und Sendezeit, Wach- und Alarmstatus, eine Kennung der Ankerwache sowie Kennungen und Zeitpunkte von Drift- und GPS-Ausfallereignissen. Ihre anderen Geräte mit demselben Apple Account und eingeladene Personen können den Bericht lesen. Der Rodewatch-Entwickler erhält diese Daten nicht. MOB-Markierungen, Track und Logbuch sind von der Übertragung ausgenommen. Jeder Bericht ersetzt den vorherigen. Wenn Sie die Freigabe oder die Wache beenden, ersetzt das Gerät an Bord den letzten Bericht nach einer erfolgreichen iCloud-Aktualisierung durch einen Status ohne Koordinaten. Unter „Private Einladungen verwalten“ können Sie Einladungen widerrufen. Der Widerruf verhindert weitere Zugriffe. Bereits angesehene oder kopierte Informationen lassen sich dadurch nicht zurückholen.</p>
+  <p>In Version 2.2 ist die Überwachung vom Land optional. Sie aktivieren das Senden von Berichten auf dem Gerät an Bord. Das Gerät an Bord und das zweite iPhone oder iPad benötigen eine Internetverbindung und müssen mit demselben Apple Account bei iCloud angemeldet sein. Warnungen an Land ergänzen den Alarm an Bord. Apple CloudKit speichert den neuesten Bericht in Ihrem privaten iCloud-Bereich. Er enthält, sofern verfügbar, die Positionen von Boot und Anker, Mess- und Sendezeit, Wach- und Alarmstatus, eine Kennung der Ankerwache sowie Kennungen und Zeitpunkte von Drift- und GPS-Ausfallereignissen. Der Bericht ist nur auf Ihren Geräten verfügbar, die mit demselben Apple Account bei iCloud angemeldet sind. Der Rodewatch-Entwickler erhält diese Daten nicht. MOB-Markierungen, Track und Logbuch sind von der Übertragung ausgenommen. Jeder Bericht ersetzt den vorherigen. Wenn Sie das Senden von Berichten oder die Wache beenden, ersetzt das Gerät an Bord den letzten Bericht nach einer erfolgreichen iCloud-Aktualisierung durch einen Status ohne Koordinaten.</p>
   <h3>Karten, Käufe und Freigaben</h3>
   <p>Beim Öffnen der Karte auf dem iPhone oder iPad können Kartenbilder für den sichtbaren Ausschnitt von Apple geladen werden. Käufe und deren Wiederherstellung laufen über den App Store. Ein GPX-Export enthält Koordinaten und Zeitstempel. Im Teilen-Menü wählen Sie, wo Sie die Datei speichern oder an wen Sie sie senden. Die Wettervorhersage von Apple wurde mit Version 2.1 entfernt. In älteren Versionen mit dieser Option wird Ihre Position an Apple gesendet, wenn Sie die Vorhersage einschalten. <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a></p>
 
@@ -382,7 +382,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <h2 id="basis-de">Rechtsgrundlage für alles, was geschieht</h2>
   <ul>
     <li><strong>Lokale Rodewatch-Daten auf Ihrem Gerät</strong> — Sie bestimmen über die lokalen Daten. Der Entwickler erhält sie nicht.</li>
-    <li><strong>Optionale Überwachung vom Land</strong> — sobald Sie die Freigabe aktivieren, speichert Rodewatch den letzten Bericht in Apple CloudKit für Ihre anderen Geräte und die von Ihnen eingeladenen Personen. Wie Sie die Freigabe beenden, steht oben im Abschnitt zur Überwachung vom Land.</li>
+    <li><strong>Optionale Überwachung vom Land</strong> — wenn Sie das Senden von Berichten aktivieren, speichert Rodewatch den letzten Bericht in Apple CloudKit für Ihre Geräte, die mit demselben Apple Account bei iCloud angemeldet sind. Wie Sie das Senden beenden, steht oben im Abschnitt zur Überwachung vom Land.</li>
     <li><strong>Berechtigungen für Standort und Gesundheit</strong> — von
     Ihnen in einem Systemdialog erteilt, jederzeit in den Einstellungen
     widerrufbar; Einwilligung, Art. 6 Abs. 1 lit. a DSGVO, und ausdrückliche
@@ -452,12 +452,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     <strong>12 Monaten</strong> gelöscht — es sei denn, ein Gesetz verpflichtet
     uns, einen bestimmten Beleg länger aufzubewahren (etwa das türkische Steuer-
     und Handelsbuchführungsrecht, wenn Ihre Nachricht einen Kauf betrifft).</li>
-    <li><strong>Berichte für die Überwachung vom Land:</strong> CloudKit hält den neuesten Datensatz vor. Beenden Sie die Freigabe oder die Wache, während das Gerät an Bord online und bei iCloud angemeldet ist. Warten Sie mit dem Entfernen der App, bis die Aktualisierung iCloud erreicht hat. Kann die Aktualisierung nicht an iCloud übertragen werden, kann der letzte Bericht dort verbleiben. Das Entfernen der App aktualisiert den CloudKit-Datensatz nicht und widerruft keine Einladungen. Exportierte oder kopierte Daten verwalten Sie am jeweiligen Speicherort.</li>
+    <li><strong>Berichte für die Überwachung vom Land:</strong> CloudKit hält den neuesten Datensatz vor. Beenden Sie das Senden von Berichten oder die Wache, während das Gerät an Bord online und bei iCloud angemeldet ist. Warten Sie mit dem Entfernen der App, bis die Aktualisierung iCloud erreicht hat. Kann die Aktualisierung nicht an iCloud übertragen werden, kann der letzte Bericht dort verbleiben. Das Entfernen der App aktualisiert den CloudKit-Datensatz nicht. Exportierte oder kopierte Daten verwalten Sie am jeweiligen Speicherort.</li>
   </ul>
 
   <h2 id="transfer-de">Übermittlungen in Drittländer</h2>
   <ul>
-    <li>Wenn Sie die Überwachung vom Land nutzen, verarbeitet Apple CloudKit den Bericht gemäß der Datenschutzerklärung von Apple. Die berechtigten Geräte und Personen können aus anderen Ländern darauf zugreifen.</li>
+    <li>Wenn Sie die Überwachung vom Land nutzen, verarbeitet Apple CloudKit den Bericht gemäß der Datenschutzerklärung von Apple. Sie können auch aus anderen Ländern mit Ihren Geräten darauf zugreifen, die mit demselben Apple Account bei iCloud angemeldet sind.</li>
     <li><strong>Support-E-Mail.</strong> Wenn Sie uns schreiben, erreicht Ihre Nachricht uns in der
     <strong>Türkei</strong> —
     außerhalb des EWR und des Vereinigten Königreichs, und für die Türkei gibt
@@ -512,7 +512,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p>バージョン2.2以降では、Apple WatchConnectivityを使って、iPhoneの錨泊監視の概要を利用者自身のペアリング済みApple Watchに送信します。概要には、監視のオン・オフと警報の状態、測定できた場合の錨までの距離、警報の境界と半径、GPS測位結果が古いかどうか、測定と送信の時刻、監視中のセッション識別子が含まれます。カードはこの情報を表示に使用します。錨や落水者マークの座標、航跡の地点、航海日誌の内容は転送されません。開発者に概要は送信されません。</p>
   <p>許可を与え、システムアラームの設定を有効にすると、RodewatchはAlarmKitで端末上に警報を表示できます。ライブアクティビティ（Live Activity）ではロック画面に監視状況と距離が表示される場合があり、ほかの人の目に触れる可能性があります。</p>
   <h3>任意で使える陸上監視</h3>
-  <p>バージョン2.2の陸上監視は任意で、船上の端末で共有を有効にします。船上の端末と、もう1台のiPhoneまたはiPadの両方で、インターネット接続とiCloudへのサインインが必要です。陸上での警報は船上の警報を補助するものです。AppleのCloudKitは最新のレポートを利用者専用のiCloud領域に保存します。レポートには、取得できた船と錨の位置、測定時刻と送信時刻、監視と警報の状態、監視の識別子、走錨やGPS信号喪失の識別子と発生時刻が含まれます。同じApple Accountでサインインした他の端末と、招待した相手がレポートを閲覧できます。Rodewatchの開発者はこれらの情報を受け取りません。落水者マーク、航跡、航海日誌はこの転送の対象外です。新しいレポートは以前のレポートを上書きします。共有または監視を停止すると、船上の端末からiCloudへの更新が完了した時点で、最新のレポートは座標を含まない状態に置き換わります。招待は「非公開の招待を管理」から取り消せます。取り消すと以後のアクセスはできなくなりますが、すでに閲覧またはコピーされた情報は回収できません。</p>
+  <p>バージョン2.2の陸上監視は任意です。船上の端末でレポートの送信を有効にします。船上の端末と、もう1台のiPhoneまたはiPadの両方で、インターネット接続と、同じApple AccountでのiCloudへのサインインが必要です。陸上での警報は船上の警報を補助するものです。AppleのCloudKitは最新のレポートを利用者専用のiCloud領域に保存します。レポートには、取得できた船と錨の位置、測定時刻と送信時刻、監視と警報の状態、監視の識別子、走錨やGPS信号喪失の識別子と発生時刻が含まれます。レポートを閲覧できるのは、同じApple AccountでiCloudにサインインしたご自身の端末のみです。Rodewatchの開発者はこれらの情報を受け取りません。落水者マーク、航跡、航海日誌はこの転送の対象外です。新しいレポートは以前のレポートを上書きします。レポートの送信または監視を停止すると、船上の端末からiCloudへの更新が完了した時点で、最新のレポートは座標を含まない状態に置き換わります。</p>
   <h3>地図、購入、共有</h3>
   <p>iPhoneまたはiPadで地図を開くと、表示範囲の地図画像をAppleから取得することがあります。購入と購入履歴の復元はApp Storeが処理します。GPXファイルには座標と時刻が含まれます。保存先や送信先はシステムの共有画面でご自身が選びます。Appleの天気予報機能はバージョン2.1で削除されました。この機能がある旧バージョンでは、有効にすると予報を取得するために現在地をAppleに送信します。 <a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a></p>
 
@@ -533,7 +533,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   次のとおりです。目的外の利用は行いません。</p>
   <ul>
     <li><strong>端末上のRodewatchの記録</strong> — 端末上の記録は利用者が管理し、開発者には送信されません。</li>
-    <li><strong>任意の陸上監視</strong> — 共有を有効にすると、Rodewatchは利用者の他の端末と招待した相手が閲覧できるように、最新のレポートをAppleのCloudKitに保存します。共有の停止方法は上記の陸上監視の項目をご覧ください。</li>
+    <li><strong>任意の陸上監視</strong> — レポートの送信を有効にすると、Rodewatchは同じApple AccountでiCloudにサインインしたご自身の端末で閲覧できるように、最新のレポートをAppleのCloudKitに保存します。送信の停止方法は上記の陸上監視の項目をご覧ください。</li>
     <li><strong>位置情報とヘルスケアの許可</strong> — システムのダイアログでお客様が
     与えるもので、「設定」からいつでも取り消せます。これは同意（GDPR第6条1項(a)、
     ワークアウトセッションが必要とする健康データの許可については第9条2項(a)の明示的な同意）
@@ -596,12 +596,12 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     保管し、遅くとも<strong>12か月</strong>以内に削除します。ただし、特定の記録をより長く
     保存することを法令が求める場合を除きます（たとえば、ご連絡が購入に関するものである
     場合のトルコの税務・商業帳簿の規定）。</li>
-    <li><strong>陸上監視のレポート：</strong>CloudKitには最新のレコードが保存されます。船上の端末がインターネットに接続され、iCloudにサインインしている状態で共有または監視を停止してください。アプリを削除する前に更新がiCloudに反映されるのを待ってください。更新がiCloudに届かなければ、最後のレポートが残る場合があります。アプリを削除しただけでは、CloudKitのレコードは更新されず、招待も取り消されません。書き出したデータやコピーは保存先で管理してください。</li>
+    <li><strong>陸上監視のレポート：</strong>CloudKitには最新のレコードが保存されます。船上の端末がインターネットに接続され、iCloudにサインインしている状態でレポートの送信または監視を停止してください。アプリを削除する前に更新がiCloudに反映されるのを待ってください。更新がiCloudに届かなければ、最後のレポートが残る場合があります。アプリを削除しただけでは、CloudKitのレコードは更新されません。書き出したデータやコピーは保存先で管理してください。</li>
   </ul>
 
   <h2 id="transfer-ja">外国にある第三者への提供</h2>
   <ul>
-    <li>陸上監視を利用すると、AppleのCloudKitはAppleのプライバシーポリシーに従ってレポートを取り扱います。アクセスを許可した端末や相手は国外からレポートを閲覧できる場合があります。</li>
+    <li>陸上監視を利用すると、AppleのCloudKitはAppleのプライバシーポリシーに従ってレポートを取り扱います。同じApple AccountでiCloudにサインインしたご自身の端末では、国外からもレポートを閲覧できます。</li>
     <li><strong>サポートのメール。</strong>当方にお書きになると、そのメッセージは
     <strong>トルコ</strong>にいる当方に届きます。トルコはEEAと英国の外にあり、EUの十分性
     認定もありません。この移転は、お客様が当方に連絡することを選ばれたために生じるもので、
