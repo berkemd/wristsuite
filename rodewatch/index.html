@@ -1,24 +1,24 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-itunes-app" content="app-id=6796814335">
-<title>Rodewatch — anchor alarm and overnight GPS log</title>
-<meta name="description" content="See where the boat swung and when the GPS record has gaps. Rodewatch counts the minutes it was blind and exports the night as GPX.">
+<title>Rodewatch — overnight anchor drag alarm</title>
+<meta name="description" content="Set a GPS swing radius at anchor. If the boat drags beyond it, Rodewatch sounds an alarm so you can respond.">
 <link rel="canonical" href="https://berkemd.github.io/wristsuite/rodewatch/">
 <meta name="theme-color" content="#0b0b14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rodewatch">
-<meta property="og:title" content="Rodewatch — anchor alarm and overnight GPS log">
+<meta property="og:title" content="Rodewatch — overnight anchor drag alarm">
 <meta property="og:url" content="https://berkemd.github.io/wristsuite/rodewatch/">
-<meta property="og:description" content="Counts the minutes the watch was blind. Draws the arc you actually swung. Exports the night as GPX. Apple Watch; the alarm works fully offline.">
+<meta property="og:description" content="Set a GPS swing radius at anchor. If the boat drags beyond it, Rodewatch sounds an alarm so you can respond.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Rodewatch — anchor alarm and overnight GPS log">
-<meta name="twitter:description" content="Counts the minutes the watch was blind. Draws the arc you actually swung. Exports the night as GPX.">
+<meta name="twitter:title" content="Rodewatch — overnight anchor drag alarm">
+<meta name="twitter:description" content="Set a GPS swing radius at anchor. If the boat drags beyond it, Rodewatch sounds an alarm so you can respond.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication",
  "name":"Rodewatch: Anchor Alarm",
  "applicationCategory":"NavigationApplication",
  "operatingSystem":"watchOS, iOS",
- "description":"Anchor watch for Apple Watch with drag alarm, race start sequences and man overboard. The Night Report records the minutes the watch lost its GPS fix, the arc the boat actually swung, and exports the night as GPX.",
+ "description":"Overnight GPS anchor drag alarm for iPhone, iPad and Apple Watch. Set your swing radius, get an alarm when the boat drags beyond it, and review the night in the morning.",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
  "author":{"@type":"Person","name":"Berke Kahraman"},
  "featureList":["Anchor drag alarm","Swing map","Scope helper","Race start sequence","Man overboard","Night Report with blind-minute count","GPX export","Anchor alarm works fully offline"]}
@@ -50,12 +50,15 @@ td.y{color:#7fe0a8}
 footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:.85rem;color:#6f6a80}
 </style></head><body><div class="wrap">
 
-<h1>Your overnight anchor watch</h1>
+<h1>An alarm if your anchor drags at night</h1>
 <p class="langs">iPhone, iPad and Apple Watch · English · Deutsch · Türkçe · 日本語</p>
 
-<p class="lede">At anchor overnight, a gap in GPS coverage can leave part of the watch unobserved. In the morning, Rodewatch shows when it had a fix and where the record has gaps.</p>
+<p class="lede">Set your anchor position and swing radius before you turn in. Rodewatch tracks the boat by GPS and sounds an alarm when it detects the boat dragging outside that radius.</p>
 
 <p><a class="store" href="https://apps.apple.com/app/id6796814335">View Rodewatch on the App Store</a></p>
+
+<h2>Rehearse the alarm before bed</h2>
+<p>Rodewatch 2.2 adds an alarm rehearsal. To hear the system alarm on the Lock Screen, use iOS 26.1 or later and allow Alarms. Start the anchor watch separately when you are ready.</p>
 
 <h2>The Night Report</h2>
 <p>Disarm at breakfast and Rodewatch shows the night it actually kept:</p>
@@ -68,25 +71,15 @@ was ever used. A boat that used 40° of a 360° circle was not swinging; it was
 held.</li>
 <li><strong>Furthest and average distance</strong> from the anchor, and every
 alarm with the time it fired.</li>
-<li><strong>The whole night as GPX</strong> — open it in any chart app, send it
-to your insurer, keep it.</li>
+<li><strong>The whole night as GPX</strong> — keep a copy or open it in a chart app that supports GPX.</li>
 </ul>
 </div>
-<p>The morning question is <em>“did we drag, or did the GPS wander?”</em> Until
-now no anchor app could answer it, because none of them remembered the night.</p>
-
-<h2>The recorder cannot touch the alarm</h2>
-<p>The Night Report is architecturally separate from the alarm engine, and the
-build fails if the engine ever learns the recorder exists. A full log, a rejected
-fix or a thinning pass cannot change what the alarm decides.</p>
-<p>That is not a style preference. The alarm is a safety path, and nothing was
-allowed to sit between it and your wrist — including a feature we wanted to
-sell.</p>
+<p>In the morning, compare the boat’s track, alerts and the periods when GPS was unavailable.</p>
 
 <h2>What is free, and staying free</h2>
 <table>
 <tr><th>Feature</th><th>Free</th><th>Pro</th></tr>
-<tr><td>Anchor drag alarm, on the watch, screen off</td><td class="y">✓</td><td></td></tr>
+<tr><td>Anchor drag alarm</td><td class="y">✓</td><td></td></tr>
 <tr><td>Confirmation over 2–4 consecutive fixes + hysteresis</td><td class="y">✓</td><td></td></tr>
 <tr><td>Swing map — recent track around the anchor</td><td class="y">✓</td><td></td></tr>
 <tr><td>Scope helper</td><td class="y">✓</td><td></td></tr>
@@ -110,8 +103,7 @@ decision we were not willing to make, so we didn’t.</p>
 navigation, distress or rescue system. Always keep a proper watch and carry the
 safety equipment your waters require.</p>
 <p>Overnight anchor watch runs continuous GPS and draws battery like a workout
-session does. Top up before a long night. If the watch dies, the watch dies —
-and the Night Report will show you exactly when it stopped, which is the point.</p>
+session does. Top up before a long night. Monitoring depends on battery power, usable GPS and your alarm settings.</p>
 </div>
 
 <h2>Support</h2>
